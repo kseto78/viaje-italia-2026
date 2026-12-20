@@ -132,3 +132,44 @@ venezia:{n:'Bus en Piazza Venezia',st:['Los buses 64 y 40 van a Termini desde la
 pisapark:{n:'Aparcamiento en Pisa',st:['Poned el navegador directo al aparcamiento, no al centro: el centro es ZTL con cámaras y multa automática.','Guardad una foto del sitio donde dejáis el coche y del ticket.','Seguid las indicaciones a «Piazza dei Miracoli» o «Torre», unos 10 minutos a pie.']},
 port:{n:'Puerto de Civitavecchia',st:['El puerto es grande: seguid las indicaciones de «Grimaldi Lines» y de embarque.','Con coche, id directos a la zona de embarque de Grimaldi y tened a mano la reserva y los DNI.','Check-in como tarde a las 20:00 el día 28; la salida es a las 22:00.','En el barco no se puede volver al garaje: subid con la mochila de noche.']}
 };
+
+// Frases en italiano: [español, italiano, pronunciación aproximada]
+window.PHRASES = [
+['Saludos',[
+['Hola / Adiós (informal)','Ciao','chao'],
+['Buenos días','Buongiorno','buon-yór-no'],
+['Buenas tardes / noches','Buonasera','buona-sé-ra'],
+['Por favor','Per favore','per fa-vó-re'],
+['Gracias','Grazie','grá-tsie'],
+['Perdone','Mi scusi','mi scú-si'],
+['¿Habla español o inglés?','Parla spagnolo o inglese?','par-la spa-ñó-lo o in-glé-se']]],
+['En el restaurante',[
+['Una mesa para cuatro, por favor','Un tavolo per quattro, per favore','un tá-vo-lo per cuá-tro'],
+['Tenemos una reserva a nombre de…','Abbiamo una prenotazione a nome di…','a-biá-mo una pre-no-ta-tsió-ne'],
+['¿Tienen menú infantil?','Avete un menù per bambini?','a-vé-te un me-nú per bam-bí-ni'],
+['Agua sin gas / con gas','Acqua naturale / frizzante','á-cua na-tu-rá-le / fri-tsán-te'],
+['La cuenta, por favor','Il conto, per favore','il cón-to'],
+['¿Se puede pagar con tarjeta?','Posso pagare con la carta?','pó-so pa-gá-re con la cár-ta'],
+['Un helado de chocolate y uno de fresa','Un gelato al cioccolato e uno alla fragola','un ye-lá-to al cho-co-lá-to']]],
+['Transporte',[
+['Un billete para Roma Termini','Un biglietto per Roma Termini','un bi-lié-to per Ro-ma Tér-mi-ni'],
+['¿De qué andén sale el tren a Santa Marinella?','Da quale binario parte il treno per Santa Marinella?','da cuá-le bi-ná-rio pár-te il tré-no'],
+['¿Este tren para en Santa Marinella?','Questo treno ferma a Santa Marinella?','cués-to tré-no fér-ma'],
+['¿Dónde está la parada del autobús?','Dov’è la fermata dell’autobus?','do-vé la fer-má-ta'],
+['¿Dónde está el baño?','Dov’è il bagno?','do-vé il bá-ño']]],
+['Niños',[
+['Mi hijo tiene ocho años','Mio figlio ha otto anni','mío fí-lio a ó-to á-ni'],
+['¿Hay descuento para niños?','C’è uno sconto per bambini?','che ú-no scón-to per bam-bí-ni'],
+['Hemos perdido a un niño','Abbiamo perso un bambino','a-biá-mo pér-so un bam-bí-no']]],
+['Emergencias',[
+['¡Ayuda!','Aiuto!','a-iú-to'],
+['Necesito un médico','Ho bisogno di un medico','o bi-só-ño di un mé-di-co'],
+['¿Dónde está la farmacia?','Dov’è la farmacia?','do-vé la far-ma-chí-a'],
+['Llame a una ambulancia','Chiami un’ambulanza','quiá-mi u-nam-bu-lán-tsa'],
+['Me han robado la cartera','Mi hanno rubato il portafoglio','mi á-no ru-bá-to il por-ta-fó-lio']]]
+];
+
+// Contactos fijos. El resto los añade el usuario en la app.
+window.CONTACTS = [
+['Emergencias (toda la UE)','112','Policía, bomberos y ambulancia. Gratis desde cualquier móvil.']
+];

@@ -34,7 +34,9 @@ function pickDefault(){
 
 function renderTabs(){
   const today=romeNow().date;
-  $('days').innerHTML=D.map((x,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===sel}" class="${x.d===today?'today':''}" data-i="${i}"><small>${x.w}</small><b>${+x.d.slice(8)}</b><small>${esc(x.n)}</small></button>`).join('');
+  $('days').innerHTML=D.map((x,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===sel}" class="${x.d===today?'today':''}" data-i="${i}"><small>${x.w}</small><b>${+x.d.slice(8)}</b><small>${esc(x.n)}</small></button>`).join('')+
+    `<button role="tab" id="tab-f" aria-selected="${sel==='f'}" data-i="f"><small>Italiano</small><b>Frases</b><small>con audio</small></button>`+
+    `<button role="tab" id="tab-c" aria-selected="${sel==='c'}" data-i="c"><small>Teléfonos</small><b>Útil</b><small>contactos</small></button>`;
 }
 
 function photo(key){
@@ -55,6 +57,8 @@ function tixHtml(id){
 }
 
 function renderDay(){
+  if(sel==='f')return renderPhrases();
+  if(sel==='c')return renderContacts();
   const x=D[sel];
   $('day').innerHTML=`<div class="dayhead"><h2>${x.w} ${+x.d.slice(8)} · ${esc(x.n)}</h2><p class="goal">${esc(x.goal)}</p></div>
   <ul class="fix">${x.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
@@ -80,6 +84,7 @@ function renderDay(){
 }
 
 function markCurrent(){
+  if(typeof sel!=='number')return;
   const x=D[sel],n=romeNow();
   document.querySelectorAll('.it.cur').forEach(e=>e.classList.remove('cur'));
   if(x.d!==n.date)return;
@@ -144,8 +149,9 @@ $('vdel').addEventListener('click',async e=>{
 });
 
 // Eventos
-$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i)});
-$('days').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&sel<D.length-1){select(sel+1,1);$('tab-'+sel).focus()}if(e.key==='ArrowLeft'&&sel>0){select(sel-1,1);$('tab-'+sel).focus()}});
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(/^\d+$/.test(b.dataset.i)?+b.dataset.i:b.dataset.i)});
+const ORDER=[...D.keys(),'f','c'];
+$('days').addEventListener('keydown',e=>{const k=ORDER.indexOf(sel),d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d||!ORDER[k+d]&&ORDER[k+d]!==0)return;select(ORDER[k+d],1);$('tab-'+sel).focus()});
 document.addEventListener('click',e=>{
   const c=e.target.closest('.chk');
   if(c){const id=c.dataset.id;if(done[id])delete done[id];else done[id]=1;store.set('italia-done',done);renderDay();return}
@@ -191,13 +197,58 @@ $('ics').addEventListener('click',async()=>{
   catch(e){m.textContent='No se ha guardado. Puedes usar el archivo viaje-italia.ics del chat.'}
 });
 $('copy').addEventListener('click',async()=>{
+  if(typeof sel!=='number'){$('msg').textContent='Elige un día para copiar su plan.';return}
   const x=D[sel];const t=`${x.w} ${+x.d.slice(8)} · ${x.n}\n`+x.it.map(i=>`${i.t} ${i.h}${i.x?' — '+i.x:''}${i.nx?'\n   ↓ '+i.nx:''}`).join('\n');
   try{await navigator.clipboard.writeText(t);$('msg').textContent='Plan del día copiado.'}catch(e){$('msg').textContent='No se ha podido copiar.'}
 });
 
+
+// Frases con audio
+const PHR=window.PHRASES||[];
+let tts=null;
+function renderPhrases(){
+  $('day').innerHTML=`<div class="dayhead"><h2>Frases en italiano</h2><p class="goal">Pulsa el altavoz para oírla. Debajo va una pronunciación aproximada.</p></div>`+
+  PHR.map(([g,l],gi)=>`<h3 class="grp">${esc(g)}</h3><ul class="phr">${l.map(([es,it,pr],i)=>`<li><button class="say" data-say="${gi}_${i}" aria-label="Escuchar: ${esc(it)}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div><b>${esc(it)}</b><span>${esc(es)}</span><i>${esc(pr)}</i></div></li>`).join('')}</ul>`).join('');
+}
+async function say(text,btn){
+  btn.classList.add('on');
+  try{
+    if(tts){await tts.speak(text,{language:'it',rate:0.9});}
+    else if('speechSynthesis' in window){
+      await new Promise(r=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^it/i.test(v.lang));if(v)u.voice=v;u.onend=u.onerror=r;speechSynthesis.speak(u)});
+    } else $('msg').textContent='Este navegador no puede leer en voz alta.';
+  }catch(e){}
+  btn.classList.remove('on');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(!b)return;const [g,i]=b.dataset.say.split('_');say(PHR[g][1][i][1],b)});
+
+// Contactos útiles
+let contacts=[];
+const telHref=n=>'tel:'+String(n).replace(/[^\d+]/g,'');
+function renderContacts(){
+  const fixed=(window.CONTACTS||[]).map(([n,t,x])=>({n,t,x,fixed:1}));
+  const all=[...fixed,...contacts];
+  $('day').innerHTML=`<div class="dayhead"><h2>Contactos útiles</h2><p class="goal">Pulsa el número para llamar. Si tu móvil no lo abre, cópialo y márcalo.</p></div>
+  <ul class="ctc">${all.map((c,i)=>`<li><div><b>${esc(c.n)}</b>${c.x?`<span>${esc(c.x)}</span>`:''}</div><div class="cacts"><a class="call" href="${esc(telHref(c.t))}">${esc(c.t)}</a><button class="cpy" data-t="${esc(c.t)}">Copiar</button>${c.fixed?'':`<button class="cdel" data-cid="${esc(c._id)}">Borrar</button>`}</div></li>`).join('')}</ul>
+  ${db?`<form id="cform" class="cform"><h3 class="grp">Añadir contacto</h3><label>Nombre<input id="cname" required maxlength="60" placeholder="Seguro médico"></label><label>Teléfono<input id="cphone" required maxlength="30" inputmode="tel" placeholder="+34 900 000 000"></label><label>Nota<input id="cnote" maxlength="120" placeholder="Número de póliza, horario…"></label><button class="big" type="submit">Guardar contacto</button></form>`:'<p class="tip">Para añadir tus contactos abre la app desde Claude con tu cuenta.</p>'}
+  <p class="tip">Ideas: seguro de viaje o médico, alojamiento, Grimaldi Lines, Disotto, consulado de España en Roma. Llevad también la Tarjeta Sanitaria Europea.</p>`;
+}
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('.cpy');
+  if(c){try{await navigator.clipboard.writeText(c.dataset.t);c.textContent='Copiado'}catch(err){c.textContent='No se pudo'}return}
+  const d=e.target.closest('.cdel');
+  if(d&&db){if(!d.dataset.armed){d.dataset.armed=1;d.textContent='¿Seguro?';return}try{await db.doc('contacts/'+d.dataset.cid).delete()}catch(err){d.textContent='Error'}}
+});
+document.addEventListener('submit',async e=>{
+  if(e.target.id!=='cform')return;e.preventDefault();if(!db)return;
+  const n=$('cname').value.trim(),t=$('cphone').value.trim(),x=$('cnote').value.trim();if(!n||!t)return;
+  const b=e.target.querySelector('button');b.disabled=true;
+  try{await db.collection('contacts').add({n,t,x,at:Date.now()})}catch(err){b.textContent='No se ha podido guardar';b.disabled=false}
+});
+
 // Arranque
 let start=pickDefault();
-const s=store.get('italia-sel',null);if(s&&s.on===romeNow().date&&D[s.i])start=s.i;
+const s=store.get('italia-sel',null);if(s&&s.on===romeNow().date&&(D[s.i]||s.i==='f'||s.i==='c'))start=s.i;
 select(start,1);renderNow();renderTixList();
 let lastDate=romeNow().date;
 setInterval(()=>{const d=romeNow().date;if(d!==lastDate){lastDate=d;select(pickDefault(),1)}renderNow();markCurrent()},15000);
@@ -210,7 +261,12 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderNow
   try{[assets,db]=await Promise.all([c.use('assets'),c.use('db')])}catch(e){}
   if(!db){$('tixhelp').textContent='Para guardar billetes abre la app desde Claude con tu cuenta.';return}
   if(!assets)$('tixhelp').textContent='Puedes ver los billetes guardados; para añadir otros hace falta ser editor de la app.';
+  try{tts=await c.use('tts')}catch(e){}
   renderDay();
+  db.collection('contacts').onSnapshot(snap=>{
+    contacts=snap.docs.map(d=>{const v=d.data()||{};return {_id:d.id,n:String(v.n||''),t:String(v.t||''),x:String(v.x||''),at:+v.at||0}}).filter(c=>c.n&&c.t).sort((a,b)=>a.at-b.at);
+    if(sel==='c'&&!document.activeElement?.closest?.('#cform'))renderDay();
+  },()=>{});
   db.collection('tickets').onSnapshot(snap=>{
     const t={};
     snap.docs.forEach(d=>{const v=d.data();if(!v||typeof v.item!=='string'||typeof v.asset!=='string')return;(t[v.item]??=[]).push({_id:d.id,asset:v.asset,url:'/_blob/'+encodeURIComponent(v.asset),name:String(v.name||'Billete'),type:String(v.type||''),at:+v.at||0})});
