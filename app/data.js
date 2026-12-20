@@ -1,0 +1,134 @@
+// Datos del viaje. Horas de Italia.
+// Cada paso: t hora · k tipo · h título · x nota · tag etiqueta · a aviso (min antes)
+// go [destino, modo] para Google Maps · p fichas de lugar · s fichas de estación
+// nx tiempo hasta el siguiente paso · tk lleva billete o reserva
+window.TRIP = [
+{d:'2026-12-23',w:'Mié',n:'Llegada',goal:'Llegar al alojamiento sin prisas y dormir.',fix:['Ferry llega 20:00','Entrada hasta 23:30'],it:[
+{t:'18:30',k:'comida',h:'Cena a bordo, antes de atracar',x:'Evita buscar restaurante de noche',nx:'1 h 30 min hasta atracar'},
+{t:'20:00',k:'barco',h:'Llegada a Civitavecchia',x:'Grimaldi Lines. Desembarque con el coche hacia 20:30–21:00',tag:'Fijo',a:30,s:['port'],tk:1,nx:'Desembarque, unos 30–60 min'},
+{t:'21:00',k:'coche',h:'Coche a Santa Marinella, Via Aurelia 507',x:'Por la Via Aurelia hacia el sur',go:['Via Aurelia 507, 00058 Santa Marinella','driving'],p:['smarinella'],nx:'25 min en coche, unos 20 km'},
+{t:'21:30',k:'casa',h:'Entrada al alojamiento',x:'Permitida de 15:00 a 23:30. Avisad de que llegáis entre 21:30 y 22:00',tag:'Fijo',tk:1}],
+more:[['Recordatorios',['Desayuno del 24 traído de Barcelona o del barco.','Si el ferry se retrasa, hay margen hasta las 23:30. Si no, llamad al alojamiento desde el barco.']]]},
+
+{d:'2026-12-24',w:'Jue',n:'San Pedro y Trevi',goal:'San Pedro, Sant’Angelo, Navona, Panteón y Trevi (unos 3 km a pie). Vuelta a las 18:12 para la cena de Nochebuena.',fix:['Tren 9:46','Vuelta 17:12'],it:[
+{t:'08:30',k:'casa',h:'Compra para el 24, el 25 y los desayunos',x:'Por la mañana: por la tarde cerrarán muchos supermercados',tag:'Pendiente',go:['supermercato Santa Marinella','walking'],nx:'Guardar la compra en casa e ir a la estación (distancia por confirmar)'},
+{t:'09:46',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:48. Tren 12781. Si para en Roma San Pietro, bajad allí',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
+{t:'11:00',k:'metro',h:'Metro A Termini → Ottaviano',x:'Dirección Battistini, 6 paradas',go:['Ottaviano metro Roma','transit'],s:['termini','ottaviano'],tk:1,nx:'15 min en metro y 10 min a pie hasta la plaza'},
+{t:'11:15',k:'visita',h:'Plaza de San Pedro, belén y árbol',x:'Control de seguridad. Basílica si la cola es corta',go:['Piazza San Pietro, Roma','walking'],p:['stpeter'],nx:'10 min a pie, 900 m'},
+{t:'12:00',k:'pie',h:'Via della Conciliazione y Castel Sant’Angelo (exterior)',go:['Castel Sant\'Angelo, Roma','walking'],p:['conciliazione','castel'],nx:'12 min a pie, 800 m'},
+{t:'12:30',k:'pie',h:'Puente de Sant’Angelo y Piazza Navona',x:'Mercadillo de Navidad',go:['Piazza Navona, Roma','walking'],p:['pontesa','navona'],nx:'8 min a pie, 500 m'},
+{t:'13:15',k:'comida',h:'Comida: Osteria da Fortunata (Panteón)',x:'Piazza della Rotonda 6. Tel. +39 06 6066 7391. Reserva: la de Corso Rinascimento 17',go:['Osteria da Fortunata, Piazza della Rotonda 6, Roma','walking'],tk:1,nx:'En la misma plaza'},
+{t:'14:45',k:'visita',h:'Panteón',x:'7 € adultos, gratis menores de 18. 9:00–19:00',go:['Pantheon, Roma','walking'],p:['pantheon'],tk:1,nx:'10 min a pie, 650 m'},
+{t:'15:30',k:'visita',h:'Fontana di Trevi y helado',go:['Fontana di Trevi, Roma','walking'],p:['trevi'],nx:'5 min a pie hasta el metro Barberini'},
+{t:'16:45',k:'metro',h:'Metro A Barberini → Termini',x:'Dirección Anagnina, 2 paradas',a:15,go:['Barberini metro Roma','walking'],s:['barberini'],tk:1,nx:'5 min en metro y 10 min hasta el andén'},
+{t:'17:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 18:12. Tren 4502. Reserva: 17:42 → 18:50',tag:'Fijo',a:20,s:['termini'],tk:1,nx:'1 h en tren'},
+{t:'18:15',k:'casa',h:'Cena de Nochebuena en casa'}],
+more:[['Si llueve',['Más tiempo dentro del Panteón y de San Pedro; Navona y Trevi rápidas.']]]},
+
+{d:'2026-12-25',w:'Vie',n:'Navidad en Roma',goal:'Tridente por la mañana, comida de Navidad en Prati y luces por la tarde. Metro solo 8:30–13:00 y 16:30–21:00.',fix:['Tren 10:51','Disotto 14:30','Metro 8:30–13 y 16:30–21'],it:[
+{t:'10:51',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 11:50. RV 4127, solo festivos',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
+{t:'12:00',k:'metro',h:'Metro A Termini → Spagna',x:'Dirección Battistini, 3 paradas. Funciona hasta las 13:00',a:10,go:['Spagna metro Roma','transit'],s:['termini','spagnam'],tk:1,nx:'10 min en metro y el pasillo de salida'},
+{t:'12:15',k:'visita',h:'Piazza di Spagna y Trinità dei Monti',go:['Piazza di Spagna, Roma','walking'],p:['steps'],nx:'12 min a pie, 900 m'},
+{t:'12:45',k:'pie',h:'Via del Babuino hasta Piazza del Popolo',go:['Piazza del Popolo, Roma','walking'],p:['babuino','popolo'],nx:'10 min de escaleras'},
+{t:'13:15',k:'visita',h:'Mirador del Pincio',go:['Terrazza del Pincio, Roma','walking'],p:['pincio'],nx:'40 min a pie, 2,5 km (o 10 min en taxi)'},
+{t:'13:45',k:'pie',h:'Paseo hasta Disotto por Via Cola di Rienzo',x:'Sin metro a esta hora: taxi desde Piazza del Popolo si vais cansados',a:10,go:['Via Ruggero di Lauria 26, Roma','walking'],p:['colarienzo']},
+{t:'14:30',k:'fijo',h:'Comida de Navidad en Disotto',x:'Via Ruggero di Lauria 26 (Prati)',tag:'Reservado',a:45,go:['Via Ruggero di Lauria 26, Roma','walking'],tk:1,nx:'5 min a pie hasta el metro Cipro, 300 m'},
+{t:'16:30',k:'metro',h:'Metro A Cipro → Spagna',x:'Dirección Anagnina, 4 paradas. Vuelve a funcionar desde las 16:30',go:['Cipro metro Roma','walking'],s:['cipro','spagnam'],tk:1,nx:'8 min en metro'},
+{t:'16:45',k:'pie',h:'Via Condotti y Via del Corso con luces',x:'Hasta Piazza Colonna, 1 km',go:['Piazza Colonna, Roma','walking'],p:['condotti','corso','colonna'],nx:'10 min a pie hasta el metro Barberini'},
+{t:'17:45',k:'metro',h:'Metro A Barberini → Termini',x:'Dirección Anagnina, 2 paradas',a:15,go:['Barberini metro Roma','walking'],s:['barberini'],tk:1,nx:'5 min en metro y 10 min hasta el andén'},
+{t:'18:42',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:51. Tren 12542. Reserva: 20:12 → 21:08',tag:'Fijo',a:20,s:['termini'],tk:1}],
+more:[['Si llueve',['Saltad el Pincio, id por Via del Babuino y alargad la sobremesa.']],['Por si acaso',['Llevad algo comprado el 24 por si fallara el restaurante.','Panteón y Coliseo cierran hoy.']]]},
+
+{d:'2026-12-26',w:'Sáb',n:'Pisa',goal:'Piazza dei Miracoli con subida a la Torre y paseo por el centro. 276 km por trayecto.',fix:['Salida 7:30','Torre 11:45','Evitar ZTL'],it:[
+{t:'07:30',k:'coche',h:'Salida de Santa Marinella',a:30,go:['Via Pietrasantina, Pisa','driving'],nx:'1 h 30 min hasta la parada'},
+{t:'09:00',k:'coche',h:'Parada de 20 min en ruta',x:'Café y baño',nx:'1 h 45 min hasta Pisa'},
+{t:'10:45',k:'coche',h:'Aparcar fuera de la ZTL',x:'Propuesta: aparcamiento de Via Pietrasantina. Navegador directo al parking',tag:'Pendiente',go:['Via Pietrasantina, Pisa','driving'],s:['pisapark'],tk:1,nx:'10 min a pie hasta la plaza'},
+{t:'11:00',k:'visita',h:'Piazza dei Miracoli y Catedral',x:'Catedral gratis con cupón horario',go:['Piazza dei Miracoli, Pisa','walking'],p:['miracoli','duomopisa'],tk:1,nx:'En la misma plaza'},
+{t:'11:45',k:'fijo',h:'Subida a la Torre',x:'251 escalones, 30 min. DNI de los niños',tag:'Reservar',a:30,go:['Torre di Pisa','walking'],p:['tower'],tk:1,nx:'En la misma plaza'},
+{t:'12:30',k:'visita',h:'Baptisterio o Camposanto',x:'Solo si el billete lo incluye',p:['baptistery','camposanto'],tk:1,nx:'15 min a pie hasta Borgo Stretto, 1 km'},
+{t:'13:30',k:'comida',h:'Comida hacia Borgo Stretto',x:'Pizza o cecina. Sin reserva',go:['Borgo Stretto, Pisa','walking'],p:['borgostretto'],nx:'5 min a pie'},
+{t:'15:00',k:'pie',h:'Piazza dei Cavalieri, Borgo Stretto y Ponte di Mezzo',x:'1,5 km a pie',go:['Piazza dei Cavalieri, Pisa','walking'],p:['cavalieri','pontemezzo'],nx:'20 min a pie hasta el coche'},
+{t:'16:15',k:'pie',h:'Vuelta andando al coche',a:10,go:['Via Pietrasantina, Pisa','walking']},
+{t:'16:45',k:'coche',h:'Salida hacia Santa Marinella',x:'Con una parada de 20 min',a:15,go:['Via Aurelia 507, 00058 Santa Marinella','driving'],nx:'Unas 3 h con la parada'},
+{t:'20:00',k:'casa',h:'Llegada a casa',x:'Estimación'}],
+more:[['Si llueve o hay viento',['La Torre puede cerrar. Catedral, Baptisterio y Museo dell’Opera, y vuelta antes.']]]},
+
+{d:'2026-12-27',w:'Dom',n:'Roma antigua',goal:'Coliseo, Foro y Campidoglio. Última entrada al Foro 15:30.',fix:['Tren 9:39','Coliseo 11:30 (hora pendiente)'],it:[
+{t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, solo festivos',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h 10 min en tren'},
+{t:'11:00',k:'metro',h:'Metro B Termini → Colosseo',x:'Dirección Laurentina, 2 paradas',go:['Colosseo metro Roma','transit'],s:['termini','colosseom'],tk:1,nx:'5 min en metro. Al salir, el Coliseo está enfrente'},
+{t:'11:30',k:'fijo',h:'Coliseo',x:'75–90 min. Si al final es la visita guiada de Civitatis, ajustad la hora (se recomiendan las 13:30)',tag:'Hora pendiente',a:30,go:['Colosseo, Roma','walking'],p:['colosseum'],tk:1,nx:'10 min a pie hasta Monti'},
+{t:'13:00',k:'comida',h:'Comida en el barrio de Monti',x:'Informal',go:['Rione Monti, Roma','walking'],p:['monti'],nx:'10 min a pie hasta la entrada del Foro'},
+{t:'14:15',k:'visita',h:'Foro Romano y Palatino',x:'Unas 2 h. Última entrada 15:30',a:10,go:['Foro Romano, Roma','walking'],p:['forum','palatine'],tk:1,nx:'5 min a pie, cuesta arriba'},
+{t:'16:15',k:'visita',h:'Campidoglio y mirador sobre el Foro',go:['Piazza del Campidoglio, Roma','walking'],p:['campidoglio'],nx:'5 min a pie'},
+{t:'16:45',k:'visita',h:'Piazza Venezia y Vittoriano',x:'Exterior',go:['Altare della Patria, Roma','walking'],p:['vittoriano'],nx:'5 min hasta la parada del bus'},
+{t:'17:30',k:'bus',h:'Bus 64 o 40 a Termini',x:'Unos 15 min',a:10,go:['Roma Termini','transit'],s:['venezia'],tk:1,nx:'15–20 min en bus'},
+{t:'18:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:10. RV 4138. Reserva: 20:12 → 21:08',tag:'Fijo',a:20,s:['termini'],tk:1}],
+more:[['Si sobra tiempo',['Bocca della Verità y Circo Massimo, a 800 m del Campidoglio.']],['Si llueve',['Mantened el Coliseo con chubasquero, recortad el Foro y alargad la comida.']]]},
+
+{d:'2026-12-28',w:'Lun',n:'Costa y ferry',goal:'Día tranquilo con el coche cargado. En el puerto a las 19:15; límite de check-in 20:00.',fix:['Salida casa 10:00','Check-in 20:00','Ferry 22:00'],it:[
+{t:'09:30',k:'casa',h:'Maletas al coche y salida del alojamiento',x:'Límite 10:00',tag:'Fijo',a:30,nx:'5 min hasta el paseo marítimo'},
+{t:'09:45',k:'pie',h:'Paseo marítimo y Castello Odescalchi (exterior)',x:'Último capuchino',go:['Castello Odescalchi, Santa Marinella','walking'],p:['smarinella','odescalchi']},
+{t:'11:15',k:'coche',h:'Coche a Santa Severa',a:10,go:['Castello di Santa Severa','driving'],nx:'10 min en coche'},
+{t:'11:30',k:'visita',h:'Castello di Santa Severa y pueblo navideño',x:'Abre 11:30–19:00. Atracciones 5 € adultos, gratis menores de 14 (confirmad)',p:['severa'],tk:1},
+{t:'13:30',k:'comida',h:'Comida en el castillo o junto a la playa',x:'Informal'},
+{t:'15:00',k:'coche',h:'Coche a Civitavecchia',a:10,go:['Forte Michelangelo, Civitavecchia','driving'],nx:'25 min en coche'},
+{t:'15:30',k:'pie',h:'Forte Michelangelo, Vanvitelli, Piazza Leandra y paseo marítimo',x:'Unos 2 km a pie',go:['Piazza Leandra, Civitavecchia','walking'],p:['forte','vanvitelli','civitavecchia']},
+{t:'17:30',k:'comida',h:'Merienda y descanso'},
+{t:'18:15',k:'comida',h:'Cena temprana o comprar cena para el barco',x:'Muchos restaurantes abren a las 19:00',nx:'10 min en coche hasta el puerto'},
+{t:'19:15',k:'fijo',h:'Llegada al puerto: check-in Grimaldi',x:'Límite 20:00',tag:'Fijo',a:30,go:['Porto di Civitavecchia Grimaldi Lines','driving'],s:['port'],tk:1},
+{t:'22:00',k:'barco',h:'Salida del ferry',x:'Llegada a Barcelona el 29 a las 19:00',tag:'Fijo',tk:1}],
+more:[['Recordatorios',['Nada a la vista en el coche; aparcad en sitios concurridos.','Mochila para el barco: pijamas, cargadores, medicinas y abrigo.']]]}
+];
+
+// Fichas de lugares: n nombre · i historia · kid curiosidad para los niños · tip consejo práctico
+window.PLACES = {
+smarinella:{n:'Santa Marinella',i:'Pueblo de veraneo de los romanos desde hace siglos. Aquí estaba Punicum, un pequeño puerto etrusco, y en época romana la costa se llenó de villas junto al mar.',kid:'Buscad en el paseo marítimo los restos de piedra antigua junto al agua: los romanos ya venían aquí a la playa.'},
+odescalchi:{n:'Castello Odescalchi',i:'Castillo medieval junto al mar que domina el puerto de Santa Marinella. Pertenece a la familia Odescalchi y es privado.',tip:'Se ve por fuera desde el puerto deportivo; no contéis con entrar.'},
+stpeter:{n:'Plaza de San Pedro',i:'La diseñó Bernini entre 1656 y 1667. La columnata, con 284 columnas en cuatro filas y 140 estatuas de santos encima, representa los brazos de la Iglesia que abrazan a quien llega. El obelisco egipcio del centro lo trajo a Roma el emperador Calígula.',kid:'Buscad el disco de piedra en el suelo entre el obelisco y una de las fuentes: si os ponéis encima, las cuatro filas de columnas se ven como una sola.',tip:'En Navidad hay un gran belén y un árbol en la plaza.'},
+conciliazione:{n:'Via della Conciliazione',i:'Avenida abierta entre 1936 y 1950 para unir el Vaticano con el río. Para hacerla se derribó un barrio medieval entero. Su nombre recuerda la «conciliación» entre Italia y el Papa de 1929.'},
+castel:{n:'Castel Sant’Angelo',i:'Empezó siendo el mausoleo del emperador Adriano, hacia el año 135. Después fue fortaleza y refugio de los papas, unido al Vaticano por un pasadizo elevado, el Passetto. El ángel de la cima recuerda la leyenda del fin de una peste en el año 590.',kid:'Buscad el pasadizo amurallado que sale del castillo hacia el Vaticano: por ahí escapaban los papas en peligro.'},
+pontesa:{n:'Puente de Sant’Angelo',i:'Puente construido por Adriano para llegar a su mausoleo. Los diez ángeles de mármol que lo adornan se hicieron en el taller de Bernini en el siglo XVII; cada uno lleva un objeto de la Pasión.',kid:'Contad los ángeles y adivinad qué lleva cada uno: una corona de espinas, unos clavos, una esponja…'},
+navona:{n:'Piazza Navona',i:'Tiene forma alargada porque está construida sobre el estadio del emperador Domiciano, del siglo I, donde se hacían carreras y competiciones. En el centro está la Fuente de los Cuatro Ríos de Bernini (1651): Nilo, Danubio, Ganges y Río de la Plata.',kid:'El Nilo tiene la cabeza tapada con un paño porque cuando se hizo la fuente nadie sabía dónde nacía ese río.',tip:'En diciembre hay mercadillo de Navidad con puestos y tiovivo.'},
+pantheon:{n:'Panteón',i:'Templo romano reconstruido por Adriano hacia el año 125. Su cúpula de hormigón, de 43 metros, sigue siendo la más grande del mundo sin armadura de hierro. La altura hasta el óculo es igual a su diámetro: dentro cabría una esfera perfecta. Aquí está enterrado el pintor Rafael.',kid:'El agujero del techo, el óculo, mide 9 metros y no tiene cristal: cuando llueve, entra el agua. Buscad los agujeritos del suelo por donde se va.'},
+trevi:{n:'Fontana di Trevi',i:'La fuente barroca más famosa de Roma, de Nicola Salvi, terminada en 1762. En el centro está Océano en un carro tirado por caballos marinos. El agua llega por el Aqua Virgo, un acueducto romano del año 19 a. C. que aún funciona.',kid:'La tradición dice que, si lanzáis una moneda de espaldas con la mano derecha por encima del hombro izquierdo, volveréis a Roma. Las monedas se recogen y se donan a Cáritas.'},
+steps:{n:'Plaza de España y escalinata',i:'La escalinata, de 1725, sube hasta la iglesia de Trinità dei Monti. Se llama «de España» porque aquí estaba la embajada española ante el Papa. Abajo está la Fontana della Barcaccia, con forma de barca medio hundida.',kid:'La barca recuerda una inundación del río Tíber que dejó una barca varada en la plaza.',tip:'Está prohibido sentarse en la escalinata; hay multa.'},
+babuino:{n:'Via del Babuino',i:'Su nombre viene de una estatua antigua de Sileno tan fea que los romanos la llamaron «el babuino». Es una de las «estatuas parlantes» donde la gente colgaba críticas anónimas.',kid:'Buscad la estatua del babuino en una fuente junto a la iglesia de Sant’Atanasio.'},
+popolo:{n:'Piazza del Popolo',i:'Era la puerta norte de Roma para quien llegaba por la Via Flaminia. En el centro hay un obelisco egipcio del faraón Ramsés II que trajo el emperador Augusto. Las dos iglesias «gemelas» enmarcan la entrada a tres calles en forma de tridente.',kid:'Las iglesias gemelas no son iguales: una tiene la cúpula redonda y la otra ovalada. ¿Sabéis cuál es cuál?'},
+pincio:{n:'Mirador del Pincio',i:'Terraza diseñada por Giuseppe Valadier a principios del siglo XIX, con una de las mejores vistas de Roma: la plaza a vuestros pies y la cúpula de San Pedro al fondo. El paseo tiene bustos de italianos famosos.',kid:'En el parque hay un reloj de agua de 1867 que funciona con la fuerza del agua.'},
+colarienzo:{n:'Via Cola di Rienzo',i:'Calle comercial del barrio de Prati, construido después de 1870. Lleva el nombre de Cola di Rienzo, un tribuno que en el siglo XIV intentó devolver a Roma la gloria de la república antigua.'},
+condotti:{n:'Via dei Condotti',i:'Su nombre viene de los conductos del acueducto Aqua Virgo que pasaban por debajo. Hoy es la calle de las tiendas de lujo. Aquí está el Antico Caffè Greco, abierto en 1760.'},
+corso:{n:'Via del Corso',i:'Sigue el trazado de la antigua Via Lata. Se llama «del Corso» por las carreras de caballos sin jinete del carnaval romano. En Navidad se llena de luces.'},
+colonna:{n:'Piazza Colonna',i:'Su columna de casi 30 metros, del siglo II, cuenta en relieve las guerras del emperador Marco Aurelio. Junto a ella está el Palazzo Chigi, sede del Gobierno italiano.',kid:'Los relieves suben en espiral como un cómic de piedra: intentad seguir a los soldados con la vista.'},
+colosseum:{n:'Coliseo',i:'Anfiteatro Flavio, inaugurado por el emperador Tito en el año 80 con cien días de juegos. Cabían unos 50.000 espectadores, que entraban por 80 arcos numerados. Debajo de la arena, el hipogeo escondía jaulas y montacargas para sacar animales y gladiadores por sorpresa.',kid:'Para dar sombra, marineros de la flota romana desplegaban un toldo gigante, el velarium, sobre las gradas.',tip:'Entrada nominativa: llevad el DNI de todos.'},
+monti:{n:'Barrio de Monti',i:'El barrio más antiguo de Roma. En época romana era la Suburra, una zona popular y bulliciosa junto a los foros. Hoy tiene calles estrechas, plazas pequeñas y muchas trattorias.'},
+forum:{n:'Foro Romano',i:'Durante siglos fue el centro de la vida de Roma: templos, tribunales, el Senado y mercados. Por la Via Sacra desfilaban los generales victoriosos. En el templo de Julio César se quemó su cuerpo en el año 44 a. C.',kid:'Buscad el Arco de Tito: en sus relieves se ve a soldados romanos llevándose un gran candelabro de siete brazos.'},
+palatine:{n:'Palatino',i:'Según la leyenda, aquí fundó Rómulo la ciudad en el 753 a. C. Después los emperadores construyeron sus palacios en esta colina; de «Palatino» viene la palabra «palacio».',kid:'Desde arriba se ve el Circo Máximo, donde corrían las cuadrigas.'},
+campidoglio:{n:'Piazza del Campidoglio',i:'Miguel Ángel diseñó esta plaza en el siglo XVI sobre la colina más sagrada de la Roma antigua. En el centro hay una copia de la estatua ecuestre de Marco Aurelio. Hoy es el ayuntamiento de Roma.',kid:'Buscad la loba que amamanta a Rómulo y Remo, el símbolo de Roma.',tip:'Detrás del palacio del ayuntamiento hay un mirador gratuito sobre todo el Foro.'},
+vittoriano:{n:'Vittoriano',i:'Monumento a Víctor Manuel II, primer rey de la Italia unida, terminado en 1935. Guarda la tumba del Soldado Desconocido, vigilada siempre por dos soldados. Los romanos lo llaman «la máquina de escribir» o «la tarta de boda».',tip:'Hay una terraza panorámica en lo alto con ascensor de pago.'},
+miracoli:{n:'Piazza dei Miracoli',i:'Prado verde donde se reúnen la Catedral, el Baptisterio, el Campanario (la Torre) y el Camposanto. Es Patrimonio de la Humanidad desde 1987. El nombre de «plaza de los milagros» se lo dio el escritor Gabriele D’Annunzio.'},
+duomopisa:{n:'Catedral de Pisa',i:'Empezada en 1064 con el dinero de las victorias navales de Pisa, es la obra maestra del románico pisano. Dentro destaca el púlpito de Giovanni Pisano.',kid:'Cuenta la leyenda que Galileo descubrió cómo funciona el péndulo mirando oscilar una lámpara de esta catedral.'},
+tower:{n:'Torre inclinada',i:'Es el campanario de la catedral. Se empezó en 1173 y empezó a inclinarse durante la obra porque el suelo es blando. Mide unos 56 metros y tiene siete campanas. Entre 1990 y 2001 se enderezó un poco para que no se cayera.',kid:'Dice la leyenda que Galileo dejó caer dos bolas de distinto peso desde arriba para demostrar que caen a la misma velocidad.',tip:'251 escalones. No se pueden subir bolsos: se dejan en consigna.'},
+baptistery:{n:'Baptisterio',i:'El baptisterio más grande de Italia, empezado en 1152. Su forma redonda crea un eco extraordinario.',kid:'A menudo un vigilante canta unas notas y el eco las mezcla como si fuera un coro.'},
+camposanto:{n:'Camposanto',i:'Cementerio monumental con claustro. Según la tradición, se rellenó con tierra del Gólgota traída de las Cruzadas. Sus frescos sufrieron mucho en un bombardeo de 1944 y se han ido restaurando.'},
+borgostretto:{n:'Borgo Stretto',i:'Calle medieval con soportales, la más elegante del centro de Pisa, llena de tiendas y cafés.',tip:'Probad la cecina, una torta fina de garbanzo típica de la costa toscana.'},
+cavalieri:{n:'Piazza dei Cavalieri',i:'Centro político de la Pisa medieval. El Palazzo della Carovana, con la fachada decorada por Vasari, es hoy la Scuola Normale, una de las universidades más prestigiosas de Italia. Aquí estaba la torre donde Dante sitúa al conde Ugolino.'},
+pontemezzo:{n:'Ponte di Mezzo',i:'El puente central de Pisa sobre el río Arno. Cada último sábado de junio se celebra aquí el Gioco del Ponte, en el que los dos lados de la ciudad empujan un carro para ganar el puente.'},
+severa:{n:'Castello di Santa Severa',i:'Castillo junto al mar, levantado sobre Pyrgi, el antiguo puerto etrusco de Caere. Cerca se encontraron las láminas de oro de Pyrgi, de hacia el 500 a. C., con textos en etrusco y fenicio.',kid:'En Navidad hay pueblo navideño con pista de hielo y laberinto.'},
+forte:{n:'Forte Michelangelo',i:'Fortaleza del siglo XVI que defendía el puerto de Civitavecchia de los piratas. La empezó Bramante y se dice que Miguel Ángel diseñó su torre principal.',tip:'Los lunes el patio no tiene acceso ordinario: se ve por fuera.'},
+vanvitelli:{n:'Fontana del Vanvitelli',i:'Fuente del siglo XVIII del arquitecto Luigi Vanvitelli, el mismo que hizo el gran palacio real de Caserta.'},
+civitavecchia:{n:'Civitavecchia',i:'Puerto de Roma desde que el emperador Trajano construyó aquí un gran puerto a principios del siglo II. Su nombre significa «ciudad vieja».'}
+};
+
+// Fichas de estaciones: n nombre · st pasos para orientarse
+window.STATIONS = {
+smstation:{n:'Estación de Santa Marinella',st:['Comprad el billete regional a «Roma Termini» en la app de Trenitalia o en la máquina de la estación.','Si es de papel, validadlo en la máquina verde o blanca del andén antes de subir. Si es digital y no lleva tren ni hora, haced el check-in en la app antes de subir.','Los trenes a Roma van hacia el sur. Mirad en la pantalla de salidas el número de tren y el andén.','Niños: los menores de 4 años viajan gratis y de 4 a 11 suelen pagar la mitad (confirmadlo al comprar).']},
+termini:{n:'Roma Termini',st:['Es la estación grande de Roma. Al bajar del tren, caminad hacia la cabecera de los andenes y el vestíbulo principal.','Para el metro, seguid las señales rojas con la «M»: está debajo de la estación.','Línea A: dirección Battistini para Spagna y Ottaviano (San Pedro).','Línea B: dirección Laurentina para Colosseo.','Billete BIT de 1,50 € para 100 minutos, en las máquinas o pagando con tarjeta contactless en el torno (una tarjeta por persona). Según ATAC, los menores de 10 años viajan gratis: confirmadlo.','Para volver: en el panel «Partenze» buscad el número de tren; el andén se anuncia unos 10–15 minutos antes. Llegad con margen.','Cuidado con los carteristas en el metro y en los andenes.']},
+ottaviano:{n:'Metro Ottaviano',st:['Salid a la calle y bajad por Via Ottaviano hacia el sur.','En unos 10 minutos llegáis a la columnata de San Pedro.']},
+spagnam:{n:'Metro Spagna',st:['La salida a Piazza di Spagna es por un pasillo largo: seguid «Piazza di Spagna».','La estación también tiene salida con escaleras mecánicas hacia Villa Borghese y el Pincio.']},
+barberini:{n:'Metro Barberini',st:['Entrada en Piazza Barberini, junto a la Fuente del Tritón.','Dirección Anagnina: Repubblica y luego Termini.','Si estuviera cerrada, id a pie hasta Repubblica (10 min) o hasta Termini (20 min).']},
+cipro:{n:'Metro Cipro',st:['Está a unos 300 m del restaurante Disotto.','Dirección Anagnina: Ottaviano, Lepanto, Flaminio y Spagna.','El día 25 el metro vuelve a funcionar desde las 16:30.']},
+colosseom:{n:'Metro Colosseo',st:['Al salir a la calle tenéis el Coliseo enfrente.','Para volver a Termini: dirección Rebibbia o Jonio, 2 paradas.']},
+venezia:{n:'Bus en Piazza Venezia',st:['Los buses 64 y 40 van a Termini desde las paradas de Piazza Venezia y Via del Plebiscito.','Validad el billete al subir o pagad con tarjeta contactless en la máquina del bus, una por persona.','El 64 es famoso por los carteristas: mochilas delante.']},
+pisapark:{n:'Aparcamiento en Pisa',st:['Poned el navegador directo al aparcamiento, no al centro: el centro es ZTL con cámaras y multa automática.','Guardad una foto del sitio donde dejáis el coche y del ticket.','Seguid las indicaciones a «Piazza dei Miracoli» o «Torre», unos 10 minutos a pie.']},
+port:{n:'Puerto de Civitavecchia',st:['El puerto es grande: seguid las indicaciones de «Grimaldi Lines» y de embarque.','Con coche, id directos a la zona de embarque de Grimaldi y tened a mano la reserva y los DNI.','Check-in como tarde a las 20:00 el día 28; la salida es a las 22:00.','En el barco no se puede volver al garaje: subid con la mochila de noche.']}
+};

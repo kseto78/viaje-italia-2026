@@ -4,7 +4,9 @@ App web para el móvil con la agenda del viaje familiar día a día.
 
 ## Qué hay
 
-- `app/index.html`: la app. Un solo archivo HTML, sin dependencias.
+- `app/index.html`, `app/app.js`: la app, sin dependencias.
+- `app/data.js`: el plan día a día, las fichas de cada parada y las de estaciones. Para cambiar el plan se edita este archivo.
+- `app/photos.js` e `app/img/`: fotos de Wikimedia Commons con su autor y licencia.
 - `app/viaje-italia.ics`: calendario con todos los pasos del viaje y avisos antes de cada salida.
 
 ## Cómo usarla
