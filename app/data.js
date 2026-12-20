@@ -173,3 +173,27 @@ window.PHRASES = [
 window.CONTACTS = [
 ['Emergencias (toda la UE)','112','Policía, bomberos y ambulancia. Gratis desde cualquier móvil.']
 ];
+
+// Dónde comprar o reservar y qué rellenar. Se asigna a cada paso por su clave b.
+window.BUY = {
+trenitalia:{l:'Trenitalia',u:'https://www.trenitalia.com/',why:'Billete regional, sin plaza asignada. También en la app de Trenitalia o en la máquina de la estación.'},
+metro:{l:'ATAC (metro y bus de Roma)',u:'https://www.atac.roma.it/',why:'No hace falta comprar antes: pasad la tarjeta contactless por el torno, una por persona. También hay billetes BIT en máquinas y estancos.',f:[['Qué hacer','Acercar la tarjeta o el móvil al lector del torno'],['Cuántas','Una tarjeta distinta por cada adulto'],['Niños','Según ATAC, los menores de 10 viajan gratis: confirmadlo']]},
+colosseo:{l:'Parco archeologico del Colosseo (oficial)',u:'https://colosseo.it/biglietti/colosseo-foro-romano-palatino/',why:'Entrada oficial Coliseo + Foro Romano + Palatino. Es nominativa y se piden los documentos en la entrada.',f:[['Billete','Colosseo – Foro Romano – Palatino'],['Fecha','Domingo 27/12/2026'],['Hora de entrada','11:30 (o la de Civitatis si vais con guía)'],['Entradas','2 adultos (intero) + 2 menores (gratuito, se reserva igual)'],['Nombres','Nombre y apellidos de los 4, como en el DNI'],['Email','El vuestro: allí llega el PDF con el código QR']]},
+civitatis:{l:'Civitatis (visita guiada, alternativa)',u:'https://www.civitatis.com/es/roma/',why:'Si preferís la visita guiada en español al Coliseo.',f:[['Actividad','Visita guiada al Coliseo, Foro y Palatino'],['Fecha','27/12/2026'],['Hora','Se recomiendan las 13:30'],['Personas','2 adultos + 2 niños (11 y 8 años)']]},
+torre:{l:'Opera della Primaziale Pisana (oficial)',u:'https://www.opapisa.it/',why:'Entradas de la Torre con hora fija. Los niños de 8 y 11 años pueden subir acompañados.',f:[['Billete','Torre Pendente (puede incluir la Catedral)'],['Fecha','Sábado 26/12/2026'],['Hora','11:45'],['Entradas','4 personas: 2 adultos y 2 niños'],['Email','Allí llega el billete con el código'],['Ojo','Llegad 15 min antes y dejad bolsos en la consigna']]},
+pantheon:{l:'Panteón (Ministerio de Cultura)',u:'https://cultura.gov.it/luogo/pantheon',why:'Se puede comprar en la taquilla o reservar online desde la página oficial.',f:[['Fecha','Jueves 24/12/2026'],['Hora','14:45'],['Entradas','2 adultos de pago + 2 menores de 18 gratis'],['Pago','Tarjeta']]},
+disotto:{l:'TheFork (reserva de Disotto)',u:'https://www.thefork.es/',why:'Ya está reservado a las 14:30. Aquí podéis consultar o cambiar la reserva.',f:[['Restaurante','Disotto, Via Ruggero di Lauria 26, Roma'],['Fecha y hora','Viernes 25/12/2026, 14:30'],['Personas','4 (2 adultos y 2 niños)']]},
+fortunata:{l:'Osteria da Fortunata',why:'Reserva por teléfono: +39 06 6066 7391.',f:[['Qué decir','Un tavolo per quattro, giovedì 24 alle 13:15'],['Nombre','El vuestro'],['Niños','Due bambini di 11 e 8 anni']]},
+severa:{l:'Castello di Santa Severa',u:'https://www.castellodisantasevera.it/',why:'Entrada en taquilla; las atracciones de Navidad pueden tener entrada aparte.'},
+grimaldi:{l:'Grimaldi Lines (gestionar reserva)',u:'https://www.grimaldi-lines.com/es/',why:'Para consultar la reserva, imprimir la tarjeta de embarque o cambiar datos.',f:[['Código de reserva','El del email de confirmación'],['Apellido','El del titular de la reserva'],['Vehículo','Matrícula del coche, si embarca']]},
+alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dirección: Via Aurelia 507, Santa Marinella.'}
+};
+(function(){
+  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_6':'fortunata','2026-12-24_7':'pantheon','2026-12-25_6':'disotto','2026-12-26_3':'torre','2026-12-26_4':'torre','2026-12-26_5':'torre','2026-12-27_2':['colosseo','civitatis'],'2026-12-27_4':'colosseo','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
+  window.TRIP.forEach(x=>x.it.forEach((it,j)=>{
+    const id=x.d+'_'+j;
+    if(map[id])it.b=map[id];
+    else if(it.k==='tren')it.b='trenitalia';
+    else if(it.k==='metro'||it.k==='bus')it.b='metro';
+  }));
+})();

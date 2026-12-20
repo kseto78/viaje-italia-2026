@@ -127,6 +127,26 @@ function renderViaje(){
   $('d-'+sel)?.scrollIntoView({inline:'center',block:'nearest'});
 }
 
+
+// ---------- Dónde comprar ----------
+const BUY=window.BUY||{};
+const pad=n=>String(n).padStart(2,'0');
+function buyList(x,it){
+  return [].concat(it.b||[]).map(k=>{
+    const b=BUY[k];if(!b)return null;
+    let f=b.f;
+    if(k==='trenitalia'){
+      const m=it.h.match(/Tren (.+?) → (.+)$/)||[],tn=(it.x||'').match(/(?:Tren|RV) (\d+)/);
+      f=[['Origen',m[1]||''],['Destino',m[2]||''],['Fecha',`${+x.d.slice(8)}/12/2026`],['Hora',it.t+(tn?' · tren '+tn[1]:'')],['Pasajeros','2 adultos + 2 niños (11 y 8 años)'],['Tarifa','Regionale. Sin plaza asignada; vale cualquier regional del día'],['Después','Si es digital sin tren ni hora, haced el check-in en la app antes de subir']];
+    }
+    return {...b,f};
+  }).filter(Boolean);
+}
+function buyHtml(x,it){
+  const l=buyList(x,it);if(!l.length)return '';
+  return `<div class="sec">Comprar o reservar</div>${l.map(b=>`<div class="card"><div class="in"><h3>${esc(b.l)}</h3>${b.why?`<p>${esc(b.why)}</p>`:''}${b.f?`<table class="fill"><caption>Qué rellenar (ejemplo)</caption>${b.f.map(([a,v])=>`<tr><th>${esc(a)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`:''}${/^https:\/\//.test(b.u||'')?`<a class="btn p" style="margin-top:10px" href="${esc(b.u)}" target="_blank" rel="noopener">Abrir ${esc(b.l.replace(/ \(.*\)$/,''))}</a>`:''}</div></div>`).join('')}`;
+}
+
 // ---------- Hoja de detalle ----------
 const photo=k=>{const p=PH[k];return p?`<figure><img src="${esc(p.f)}" alt="" loading="lazy"><figcaption>Foto: ${esc(p.a)} · ${esc(p.l)} · Wikimedia Commons</figcaption></figure>`:''};
 const placeCard=k=>{const p=PL[k];return p?`<div class="card">${photo(k)}<div class="in"><h3>${esc(p.n)}</h3><p>${esc(p.i)}</p>${p.kid?`<div class="kid"><b>Para los niños:</b> ${esc(p.kid)}</div>`:''}${p.tip?`<p class="tip" style="margin-top:8px">${esc(p.tip)}</p>`:''}</div></div>`:''};
@@ -144,6 +164,7 @@ function openSheet(id){
   ${it.x||it.a||it.nx?`<div class="info">${it.x?`<p>${esc(it.x)}</p>`:''}${it.a?`<p class="tip">Aviso ${it.a} min antes en el calendario</p>`:''}${it.nx?`<p class="tip">Hasta el siguiente paso: ${esc(it.nx)}</p>`:''}</div>`:''}
   <div class="btns">${it.go?`<a class="btn p" href="${esc(mapsUrl(it.go))}" target="_blank" rel="noopener">${ic('map')}Cómo llegar</a>`:''}<button class="btn" data-done="${id}" aria-pressed="${dn}">${dn?'Hecho':'Marcar hecho'}</button></div>
   ${it.tk?`<div class="sec">Billetes y reservas</div><div class="info"><div class="tix">${tixHtml(id)}${addBtn(id,nt?'Añadir otro':'Añadir billete')}</div>${!assets?'<p class="tip" style="margin:6px 0 0">Para guardar billetes abre la app desde Claude con tu cuenta.</p>':''}</div>`:''}
+  ${buyHtml(x,it)}
   ${st?`<div class="sec">Cómo orientarse</div>${st}`:''}
   ${pl?`<div class="sec">Sobre este sitio</div>${pl}`:''}</div>`;
   const wasOpen=$('sheet').classList.contains('on');
@@ -155,11 +176,11 @@ $('sheet').addEventListener('click',e=>{if(e.target.closest('[data-close]'))clos
 
 // ---------- Billetes ----------
 function renderTix(){
-  const items=[];D.forEach(x=>x.it.forEach((it,j)=>{if(it.tk)items.push({x,it,id:x.d+'_'+j})}));
+  const items=[];D.forEach(x=>x.it.forEach((it,j)=>{if(it.tk||it.b)items.push({x,it,id:x.d+'_'+j})}));
   const saved=items.filter(i=>(tickets[i.id]||[]).length).length;
   $('view').innerHTML=`<div class="top"><h1>Billetes</h1><small>${saved} de ${items.length} con billete</small></div>
   <p class="goal">Guarda aquí la foto o el PDF de cada billete, entrada o reserva y tócalo para enseñarlo a pantalla completa. Llevad también una copia en el móvil por si no hay cobertura.</p>
-  ${D.map(x=>{const l=items.filter(i=>i.x===x);return l.length?`<div class="sec">${esc(dayLabel(x))} · ${esc(x.n)}</div><ul class="list">${l.map(({it,id})=>`<li class="trow"><div class="h"><span class="ico k-${it.k}">${ic(it.k)}</span><span class="rt"><b>${esc(it.h)}</b><span>${it.t}</span></span></div>${(tickets[id]||[]).length||assets?`<div class="tix">${tixHtml(id)}${addBtn(id,(tickets[id]||[]).length?'Otro':'Añadir')}</div>`:''}</li>`).join('')}</ul>`:''}).join('')}
+  ${D.map(x=>{const l=items.filter(i=>i.x===x);return l.length?`<div class="sec">${esc(dayLabel(x))} · ${esc(x.n)}</div><ul class="list">${l.map(({it,id})=>`<li class="trow"><div class="h"><span class="ico k-${it.k}">${ic(it.k)}</span><span class="rt"><b>${esc(it.h)}</b><span>${it.t}</span></span>${it.b?`<button class="mini" data-item="${id}">Comprar</button>`:''}</div>${(tickets[id]||[]).length||assets?`<div class="tix">${tixHtml(id)}${addBtn(id,(tickets[id]||[]).length?'Otro':'Añadir')}</div>`:''}</li>`).join('')}</ul>`:''}).join('')}
   ${!db?'<p class="note">Para guardar billetes abre la app desde Claude con tu cuenta.</p>':''}`;
 }
 
