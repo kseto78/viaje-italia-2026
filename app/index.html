@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#a3201b">
+<title>Viaje a Italia</title>
+<meta name="claude:search" content="Agenda de viaje para el móvil con un día por pestaña, la hora actual marcada, cuenta atrás hasta la siguiente salida y enlaces de ruta en el mapa. Cada paso se puede marcar como hecho y los avisos se pueden añadir al calendario del teléfono. Parecido a un itinerario o una app de viaje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#15110f);--card:light-dark(#fff,#221b18);--ink:light-dark(#1d1512,#f4ece6);--mute:light-dark(#6d605a,#b3a59d);--line:light-dark(#e9e0d8,#3a2f2a);--red:#a3201b;--ochre:#e5a23a;--blue:light-dark(#1f6fc4,#7cb8ff);--done:light-dark(#b9aea7,#6b5f59)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.cd{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+header{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;max-width:760px;margin:auto}
+h1{font-size:34px;font-weight:700}
+.clock{font-size:15px;opacity:.9;text-align:end}
+#days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:760px;margin:12px auto 0;padding-bottom:12px;scrollbar-width:none}
+#days::-webkit-scrollbar{display:none}
+#days button{flex:none;scroll-snap-align:start;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;padding:8px 12px;min-width:64px;min-height:56px;text-align:center;cursor:pointer}
+#days button b{display:block;font:600 22px/1 "Barlow Condensed",sans-serif}
+#days button small{font-size:13px;opacity:.85}
+#days button[aria-selected=true]{background:#fff;color:var(--red)}
+#days button.today:not([aria-selected=true]){box-shadow:inset 0 0 0 2px var(--ochre)}
+main{max-width:760px;margin:auto;padding:16px max(16px,env(safe-area-inset-left)) calc(40px + env(safe-area-inset-bottom))}
+#now{background:var(--ink);color:var(--bg);border-radius:18px;padding:16px 18px;margin-bottom:18px}
+#now .lbl{font-size:14px;opacity:.75}
+#now .cd{font-size:44px;font-weight:700;color:light-dark(var(--ochre),var(--red))}
+#now .what{font-size:19px;font-weight:600;margin-top:2px}
+#now .sub{font-size:15px;opacity:.8}
+#now.go{background:var(--ochre);color:#1d1512}
+#now.go .cd{color:var(--red)}
+.dayhead h2{font-size:30px;font-weight:700}
+.goal{color:var(--mute);margin:4px 0 12px}
+.fix{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.fix li{background:light-dark(#fbe9d0,#3b2a14);color:light-dark(#6a3d00,#ffd28c);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+ol#tl{list-style:none;margin:0;padding:0;position:relative}
+ol#tl::before{content:"";position:absolute;left:62px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.it{display:grid;grid-template-columns:52px 22px minmax(0,1fr);gap:0 8px;padding:6px 0;position:relative}
+.it time{font:600 19px/1.3 "Barlow Condensed",sans-serif;text-align:end;padding-top:9px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--card);border:3px solid var(--mute);margin:13px 0 0 4px;z-index:1}
+.k-tren .dot,.k-metro .dot,.k-bus .dot{border-color:var(--blue)}
+.k-coche .dot,.k-barco .dot{border-color:var(--ochre)}
+.k-fijo .dot{border-color:var(--red);background:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.it.cur .box{border:2px solid var(--red);box-shadow:0 4px 16px rgba(163,32,27,.15)}
+.it.cur .dot{background:var(--red);border-color:var(--red)}
+.ttl{display:flex;gap:8px;align-items:flex-start}
+.ttl h3{font:600 17px/1.3 Barlow,sans-serif;flex:1}
+.tag{font-size:12px;font-weight:600;border-radius:6px;padding:2px 7px;white-space:nowrap;background:light-dark(#eef4fb,#1d2a3a);color:var(--blue)}
+.tag.res{background:light-dark(#fbe7e6,#3d1715);color:light-dark(#a3201b,#ff9b94)}
+.tag.pend{background:light-dark(#fff3dc,#3b2a14);color:light-dark(#8a5300,#ffd28c)}
+.note{color:var(--mute);font-size:15px;margin-top:3px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.acts a,.acts button{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:transparent;text-decoration:none;font-size:15px;font-weight:600;cursor:pointer}
+.acts a{color:var(--blue)}
+.it.done .box{opacity:.55}.it.done h3{text-decoration:line-through;color:var(--done)}
+.it.done .acts a{display:none}
+.chk[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.extras{margin-top:22px;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+summary{font-weight:600;cursor:pointer;min-height:24px}
+details ul{margin:8px 0 0;padding-left:20px}details li{margin:4px 0}
+.cal{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.cal h3{font-size:24px}
+.cal p{margin:6px 0 12px;color:var(--mute);font-size:15px}
+.big{display:flex;justify-content:center;align-items:center;width:100%;min-height:48px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+.big:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:600;cursor:pointer}
+#msg{font-size:14px;color:var(--mute);margin-top:8px;min-height:1em}
+.foot{color:var(--mute);font-size:13px;margin-top:20px}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.it.cur .box{transition:box-shadow .3s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>Italia en familia</h1><div class="clock" id="clock">Hora de Italia</div></div>
+  <nav id="days" role="tablist" aria-label="Días del viaje"></nav>
+</header>
+<main>
+  <section id="now" aria-live="polite"></section>
+  <section id="day"></section>
+  <section class="cal">
+    <h3>Avisos en el iPhone</h3>
+    <p>Añade todo el viaje a tu Calendario con avisos antes de cada salida (trenes, coche, check-in del ferry y reservas). Así suenan aunque la app esté cerrada.</p>
+    <button class="big" id="ics">Añadir avisos al calendario</button>
+    <div class="row"><button id="copy">Copiar el plan de hoy</button></div>
+    <div id="msg"></div>
+  </section>
+  <p class="foot">Horas de Italia. Trenes según un agregador no oficial: confirmad en Trenitalia la víspera. Plan del 20 de diciembre.</p>
+</main>
+<script>
+{
+const TZ='Europe/Rome';
+// k: tren|metro|bus|coche|barco|pie|visita|comida|casa|fijo ; a: minutos de aviso ; go:[destino, modo]
+const D=[
+{d:'2026-12-23',w:'Mié',n:'Llegada',goal:'Llegar al alojamiento sin prisas y dormir.',fix:['Ferry llega 20:00','Entrada hasta 23:30'],it:[
+{t:'18:30',k:'comida',h:'Cena a bordo, antes de atracar',x:'Evita buscar restaurante de noche'},
+{t:'20:00',k:'barco',h:'Llegada a Civitavecchia',x:'Grimaldi Lines. Desembarque con el coche hacia 20:30–21:00',tag:'Fijo',a:30},
+{t:'21:00',k:'coche',h:'Coche a Santa Marinella, Via Aurelia 507',x:'Unos 20 km y 25 min (estimación)',go:['Via Aurelia 507, 00058 Santa Marinella','driving']},
+{t:'21:30',k:'casa',h:'Entrada al alojamiento',x:'Permitida de 15:00 a 23:30. Avisad de que llegáis entre 21:30 y 22:00',tag:'Fijo'}],
+more:[['Recordatorios',['Desayuno del 24 traído de Barcelona o del barco.','Si el ferry se retrasa, hay margen hasta las 23:30. Si no, llamad al alojamiento desde el barco.']]]},
+{d:'2026-12-24',w:'Jue',n:'San Pedro y Trevi',goal:'San Pedro, Sant’Angelo, Navona, Panteón y Trevi (unos 3 km a pie). Vuelta a las 18:12 para la cena de Nochebuena.',fix:['Tren 9:46','Vuelta 17:12'],it:[
+{t:'08:30',k:'casa',h:'Compra para el 24, el 25 y los desayunos',x:'Por la mañana: por la tarde cerrarán muchos supermercados',tag:'Pendiente',go:['supermercato Santa Marinella','walking']},
+{t:'09:46',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:48. Tren 12781. Si para en Roma San Pietro, bajad allí',a:30,go:['Stazione Santa Marinella','walking']},
+{t:'11:00',k:'metro',h:'Metro A Termini → Ottaviano',x:'Unos 15 min',go:['Ottaviano metro Roma','transit']},
+{t:'11:15',k:'visita',h:'Plaza de San Pedro, belén y árbol',x:'Control de seguridad. Basílica si la cola es corta',go:['Piazza San Pietro, Roma','walking']},
+{t:'12:00',k:'pie',h:'Via della Conciliazione y Castel Sant’Angelo (exterior)',x:'Unos 900 m',go:['Castel Sant\'Angelo, Roma','walking']},
+{t:'12:30',k:'pie',h:'Puente de Sant’Angelo y Piazza Navona',x:'Mercadillo de Navidad. Unos 800 m',go:['Piazza Navona, Roma','walking']},
+{t:'13:15',k:'comida',h:'Comida: Osteria da Fortunata (Panteón)',x:'Piazza della Rotonda 6. Tel. +39 06 6066 7391. Reserva: la de Corso Rinascimento 17',go:['Osteria da Fortunata, Piazza della Rotonda 6, Roma','walking']},
+{t:'14:45',k:'visita',h:'Panteón',x:'7 € adultos, gratis menores de 18. 9:00–19:00',go:['Pantheon, Roma','walking']},
+{t:'15:30',k:'visita',h:'Fontana di Trevi y helado',x:'A 650 m',go:['Fontana di Trevi, Roma','walking']},
+{t:'16:45',k:'metro',h:'Metro A Barberini → Termini',x:'A 5 min a pie de Trevi',a:15,go:['Barberini metro Roma','walking']},
+{t:'17:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 18:12. Tren 4502. Reserva: 17:42 → 18:50',tag:'Fijo',a:20},
+{t:'18:15',k:'casa',h:'Cena de Nochebuena en casa'}],
+more:[['Si llueve',['Más tiempo dentro del Panteón y de San Pedro; Navona y Trevi rápidas.']]]},
+{d:'2026-12-25',w:'Vie',n:'Navidad en Roma',goal:'Tridente por la mañana, comida de Navidad en Prati y luces por la tarde. Metro solo 8:30–13:00 y 16:30–21:00.',fix:['Tren 10:51','Disotto 14:30','Metro 8:30–13 y 16:30–21'],it:[
+{t:'10:51',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 11:50. RV 4127, solo festivos',a:30,go:['Stazione Santa Marinella','walking']},
+{t:'12:00',k:'metro',h:'Metro A Termini → Spagna',x:'Funciona hasta las 13:00',a:10,go:['Spagna metro Roma','transit']},
+{t:'12:15',k:'visita',h:'Piazza di Spagna y Trinità dei Monti',x:'Exterior',go:['Piazza di Spagna, Roma','walking']},
+{t:'12:45',k:'pie',h:'Via del Babuino hasta Piazza del Popolo',x:'Unos 900 m',go:['Piazza del Popolo, Roma','walking']},
+{t:'13:15',k:'visita',h:'Mirador del Pincio',x:'Unos 10 min de escaleras',go:['Terrazza del Pincio, Roma','walking']},
+{t:'13:45',k:'pie',h:'Paseo hasta Disotto por Via Cola di Rienzo',x:'2,5 km, unos 40 min. Sin metro: taxi desde Piazza del Popolo si vais cansados',a:10,go:['Via Ruggero di Lauria 26, Roma','walking']},
+{t:'14:30',k:'fijo',h:'Comida de Navidad en Disotto',x:'Via Ruggero di Lauria 26 (Prati)',tag:'Reservado',a:45,go:['Via Ruggero di Lauria 26, Roma','walking']},
+{t:'16:30',k:'metro',h:'Metro A Cipro → Spagna',x:'Vuelve a funcionar desde las 16:30',go:['Cipro metro Roma','walking']},
+{t:'16:45',k:'pie',h:'Via Condotti y Via del Corso con luces',x:'Hasta Piazza Colonna, 1 km',go:['Piazza Colonna, Roma','walking']},
+{t:'17:45',k:'metro',h:'Metro A Barberini → Termini',a:15,go:['Barberini metro Roma','walking']},
+{t:'18:42',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:51. Tren 12542. Reserva: 20:12 → 21:08',tag:'Fijo',a:20}],
+more:[['Si llueve',['Saltad el Pincio, id por Via del Babuino y alargad la sobremesa.']],['Por si acaso',['Llevad algo comprado el 24 por si fallara el restaurante.','Panteón y Coliseo cierran hoy.']]]},
+{d:'2026-12-26',w:'Sáb',n:'Pisa',goal:'Piazza dei Miracoli con subida a la Torre y paseo por el centro. 276 km por trayecto.',fix:['Salida 7:30','Torre 11:45','Evitar ZTL'],it:[
+{t:'07:30',k:'coche',h:'Salida de Santa Marinella',a:30,go:['Via Pietrasantina, Pisa','driving']},
+{t:'09:00',k:'coche',h:'Parada de 20 min en ruta',x:'Café y baño'},
+{t:'10:45',k:'coche',h:'Aparcar fuera de la ZTL',x:'Propuesta: aparcamiento de Via Pietrasantina, 10 min a pie. Navegador directo al parking',tag:'Pendiente',go:['Via Pietrasantina, Pisa','driving']},
+{t:'11:00',k:'visita',h:'Piazza dei Miracoli y Catedral',x:'Catedral gratis con cupón horario',go:['Piazza dei Miracoli, Pisa','walking']},
+{t:'11:45',k:'fijo',h:'Subida a la Torre',x:'251 escalones, 30 min. DNI de los niños',tag:'Reservar',a:30,go:['Torre di Pisa','walking']},
+{t:'12:30',k:'visita',h:'Baptisterio o Camposanto',x:'Solo si el billete lo incluye'},
+{t:'13:30',k:'comida',h:'Comida hacia Borgo Stretto',x:'Pizza o cecina. Sin reserva',go:['Borgo Stretto, Pisa','walking']},
+{t:'15:00',k:'pie',h:'Piazza dei Cavalieri, Borgo Stretto y Ponte di Mezzo',x:'1,5 km a pie',go:['Piazza dei Cavalieri, Pisa','walking']},
+{t:'16:15',k:'pie',h:'Vuelta andando al coche',a:10,go:['Via Pietrasantina, Pisa','walking']},
+{t:'16:45',k:'coche',h:'Salida hacia Santa Marinella',x:'Con una parada de 20 min',a:15,go:['Via Aurelia 507, 00058 Santa Marinella','driving']},
+{t:'20:00',k:'casa',h:'Llegada a casa',x:'Estimación'}],
+more:[['Si llueve o hay viento',['La Torre puede cerrar. Catedral, Baptisterio y Museo dell’Opera, y vuelta antes.']]]},
+{d:'2026-12-27',w:'Dom',n:'Roma antigua',goal:'Coliseo, Foro y Campidoglio. Última entrada al Foro 15:30.',fix:['Tren 9:39','Coliseo 11:30 (hora pendiente)'],it:[
+{t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, solo festivos',a:30,go:['Stazione Santa Marinella','walking']},
+{t:'11:00',k:'metro',h:'Metro B Termini → Colosseo',x:'2 paradas',go:['Colosseo metro Roma','transit']},
+{t:'11:30',k:'fijo',h:'Coliseo',x:'75–90 min. Si al final es la visita guiada de Civitatis, ajustad la hora (se recomiendan las 13:30)',tag:'Hora pendiente',a:30,go:['Colosseo, Roma','walking']},
+{t:'13:00',k:'comida',h:'Comida en el barrio de Monti',x:'Informal, 10 min a pie',go:['Rione Monti, Roma','walking']},
+{t:'14:15',k:'visita',h:'Foro Romano y Palatino',x:'Unas 2 h. Última entrada 15:30',a:10,go:['Foro Romano, Roma','walking']},
+{t:'16:15',k:'visita',h:'Campidoglio y mirador sobre el Foro',go:['Piazza del Campidoglio, Roma','walking']},
+{t:'16:45',k:'visita',h:'Piazza Venezia y Vittoriano',x:'Exterior',go:['Altare della Patria, Roma','walking']},
+{t:'17:30',k:'bus',h:'Bus 64 o 40 a Termini',x:'Unos 15 min',a:10,go:['Roma Termini','transit']},
+{t:'18:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:10. RV 4138. Reserva: 20:12 → 21:08',tag:'Fijo',a:20}],
+more:[['Si sobra tiempo',['Bocca della Verità y Circo Massimo, a 800 m del Campidoglio.']],['Si llueve',['Mantened el Coliseo con chubasquero, recortad el Foro y alargad la comida.']]]},
+{d:'2026-12-28',w:'Lun',n:'Costa y ferry',goal:'Día tranquilo con el coche cargado. En el puerto a las 19:15; límite de check-in 20:00.',fix:['Salida casa 10:00','Check-in 20:00','Ferry 22:00'],it:[
+{t:'09:30',k:'casa',h:'Maletas al coche y salida del alojamiento',x:'Límite 10:00',tag:'Fijo',a:30},
+{t:'09:45',k:'pie',h:'Paseo marítimo y Castello Odescalchi (exterior)',x:'Último capuchino',go:['Castello Odescalchi, Santa Marinella','walking']},
+{t:'11:15',k:'coche',h:'Coche a Santa Severa',x:'10 min',a:10,go:['Castello di Santa Severa','driving']},
+{t:'11:30',k:'visita',h:'Castello di Santa Severa y pueblo navideño',x:'Abre 11:30–19:00. Atracciones 5 € adultos, gratis menores de 14 (confirmad)'},
+{t:'13:30',k:'comida',h:'Comida en el castillo o junto a la playa',x:'Informal'},
+{t:'15:00',k:'coche',h:'Coche a Civitavecchia',x:'25 min',a:10,go:['Forte Michelangelo, Civitavecchia','driving']},
+{t:'15:30',k:'pie',h:'Forte Michelangelo, Vanvitelli, Piazza Leandra y paseo marítimo',x:'Unos 2 km a pie',go:['Piazza Leandra, Civitavecchia','walking']},
+{t:'17:30',k:'comida',h:'Merienda y descanso'},
+{t:'18:15',k:'comida',h:'Cena temprana o comprar cena para el barco',x:'Muchos restaurantes abren a las 19:00'},
+{t:'19:15',k:'fijo',h:'Llegada al puerto: check-in Grimaldi',x:'Límite 20:00',tag:'Fijo',a:30,go:['Porto di Civitavecchia Grimaldi Lines','driving']},
+{t:'22:00',k:'barco',h:'Salida del ferry',x:'Llegada a Barcelona el 29 a las 19:00',tag:'Fijo'}],
+more:[['Recordatorios',['Nada a la vista en el coche; aparcad en sitios concurridos.','Mochila para el barco: pijamas, cargadores, medicinas y abrigo.']]]}
+];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K={tren:'Tren',metro:'Metro',bus:'Bus',coche:'Coche',barco:'Ferry',pie:'A pie',visita:'Visita',comida:'Comida',casa:'Casa',fijo:'Hora fija'};
+const VERB={tren:'Sale el tren',metro:'Metro',bus:'Bus',coche:'Salida en coche',barco:'Ferry',fijo:'Hora fija'};
+
+// hora actual en Italia
+function romeNow(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return {date:`${p.year}-${p.month}-${p.day}`,min:(+p.hour%24)*60+ +p.minute,sec:+p.second,hm:`${p.hour%24}:${p.minute}`.padStart(5,'0')};
+}
+const toMin=t=>{const [h,m]=t.split(':');return h*60+ +m};
+// minutos absolutos desde el inicio del viaje (para comparar días)
+const abs=(date,min)=>Math.round((Date.parse(date+'T00:00:00Z')-Date.parse('2026-12-23T00:00:00Z'))/6e4)+min;
+
+let done={};try{done=JSON.parse(localStorage.getItem('italia-done')||'{}')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem('italia-done',JSON.stringify(done))}catch(e){}};
+let sel=null;
+
+function pickDefault(){
+  const n=romeNow(),i=D.findIndex(x=>x.d===n.date);
+  if(i>=0)return i;
+  return n.date<D[0].d?0:D.length-1;
+}
+function fmtDur(m){
+  if(m<60)return m+' min';
+  if(m<24*60){const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')}
+  const d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d+(d>1?' días':' día')+(h?' y '+h+' h':'');
+}
+
+function renderTabs(){
+  const today=romeNow().date;
+  $('days').innerHTML=D.map((x,i)=>`<button role="tab" id="tab-${i}" aria-selected="${i===sel}" class="${x.d===today?'today':''}" data-i="${i}"><small>${x.w}</small><b>${+x.d.slice(8)}</b><small>${esc(x.n)}</small></button>`).join('');
+}
+
+function renderDay(){
+  const x=D[sel];
+  const n=romeNow();
+  $('day').innerHTML=`<div class="dayhead"><h2>${x.w} ${+x.d.slice(8)} · ${esc(x.n)}</h2><p class="goal">${esc(x.goal)}</p></div>
+  <ul class="fix">${x.fix.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  <ol id="tl">${x.it.map((it,j)=>{
+    const id=x.d+'_'+j, isDone=!!done[id];
+    const tc=it.tag?(/Reserv/.test(it.tag)?'res':/Pend/.test(it.tag)?'pend':''):'';
+    const go=it.go?`<a href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(it.go[0])}&travelmode=${it.go[1]}" target="_blank" rel="noopener">Cómo llegar</a>`:'';
+    return `<li class="it k-${it.k}${isDone?' done':''}" id="it-${j}">
+      <time>${it.t}</time><span class="dot"></span>
+      <div class="box"><div class="ttl"><h3>${esc(it.h)}</h3>${it.tag?`<span class="tag ${tc}">${esc(it.tag)}</span>`:`<span class="tag">${K[it.k]}</span>`}</div>
+      ${it.x?`<div class="note">${esc(it.x)}</div>`:''}
+      ${it.a?`<div class="note">Aviso ${it.a} min antes</div>`:''}
+      <div class="acts">${go}<button class="chk" data-id="${id}" aria-pressed="${isDone}">${isDone?'Hecho':'Marcar hecho'}</button></div></div></li>`}).join('')}</ol>
+  <div class="extras">${(x.more||[]).map(([t,l])=>`<details><summary>${esc(t)}</summary><ul>${l.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`).join('')}</div>`;
+  markCurrent();
+}
+
+// paso actual del día visible
+function markCurrent(){
+  const x=D[sel],n=romeNow();
+  document.querySelectorAll('.it.cur').forEach(e=>e.classList.remove('cur'));
+  if(x.d!==n.date)return;
+  let c=-1;x.it.forEach((it,j)=>{if(toMin(it.t)<=n.min)c=j});
+  if(c>=0)$('it-'+c)?.classList.add('cur');
+}
+
+// tarjeta superior: próximo paso de todo el viaje con cuenta atrás
+function renderNow(){
+  const n=romeNow(),nowA=abs(n.date,n.min);
+  $('clock').textContent='Italia '+n.hm;
+  const all=[];D.forEach(x=>x.it.forEach((it,j)=>all.push({x,it,j,A:abs(x.d,toMin(it.t))})));
+  const box=$('now');box.classList.remove('go');
+  if(nowA<-60){
+    box.innerHTML=`<div class="lbl">Sale el ferry de ida en</div><div class="cd">${fmtDur(-60-nowA)}</div><div class="what">Ferry de ida: Barcelona, martes 22 a las 23:00</div><div class="sub">Llegada a Civitavecchia el 23 a las 20:00</div>`;
+    return;
+  }
+  const next=all.find(e=>e.A>nowA);
+  if(!next){box.innerHTML=`<div class="lbl">Fin del viaje</div><div class="cd">Buen regreso</div><div class="what">Llegada a Barcelona el 29 a las 19:00</div>`;return}
+  // próximo aviso (paso con salida) para la cuenta atrás grande
+  const nextA=all.find(e=>e.A>nowA&&e.it.a);
+  const left=next.A-nowA;
+  const alarmOn=nextA&&nextA.A-nowA<=nextA.it.a;
+  if(alarmOn){
+    box.classList.add('go');
+    const l=nextA.A-nowA;
+    box.innerHTML=`<div class="lbl">Toca ponerse en marcha</div><div class="cd">${nextA.it.t} · en ${fmtDur(l)}</div><div class="what">${esc(nextA.it.h)}</div>${nextA.it.x?`<div class="sub">${esc(nextA.it.x)}</div>`:''}`;
+    return;
+  }
+  const same=next.x.d===n.date;
+  box.innerHTML=`<div class="lbl">${same?'Siguiente':'Próximo: '+next.x.w+' '+(+next.x.d.slice(8))}</div><div class="cd">${next.it.t} · en ${fmtDur(left)}</div><div class="what">${esc(next.it.h)}</div>${nextA&&nextA!==next?`<div class="sub">Próxima salida: ${esc(nextA.it.h)} a las ${nextA.it.t}${nextA.x.d!==n.date?' ('+nextA.x.w+' '+(+nextA.x.d.slice(8))+')':''}</div>`:''}`;
+}
+
+function select(i,scroll){
+  sel=i;try{localStorage.setItem('italia-sel',JSON.stringify({i,on:romeNow().date}))}catch(e){}
+  renderTabs();renderDay();
+  if(scroll)$('tab-'+i)?.scrollIntoView({inline:'center',block:'nearest'});
+}
+
+$('days').addEventListener('click',e=>{const b=e.target.closest('button');if(b)select(+b.dataset.i)});
+$('days').addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&sel<D.length-1)select(sel+1,1),$('tab-'+sel).focus();if(e.key==='ArrowLeft'&&sel>0)select(sel-1,1),$('tab-'+sel).focus()});
+$('day').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;const id=b.dataset.id;if(done[id])delete done[id];else done[id]=1;saveDone();renderDay()});
+
+// calendario .ics con alarmas (Italia en diciembre = UTC+1)
+function utc(date,t,add=0){
+  const ms=Date.parse(date+'T'+t+':00Z')-36e5+add*6e4;
+  return new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+}
+const icsTxt=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function buildICS(){
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Viaje Italia//ES','CALSCALE:GREGORIAN','X-WR-CALNAME:Viaje Italia'];
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  D.forEach(x=>x.it.forEach((it,j)=>{
+    const nx=x.it[j+1];let dur=nx?Math.max(10,toMin(nx.t)-toMin(it.t)):30;
+    L.push('BEGIN:VEVENT',`UID:italia-${x.d}-${j}@viaje`,`DTSTAMP:${stamp}`,`DTSTART:${utc(x.d,it.t)}`,`DTEND:${utc(x.d,it.t,dur)}`,`SUMMARY:${icsTxt(it.h)}`);
+    if(it.x)L.push(`DESCRIPTION:${icsTxt(it.x)}`);
+    if(it.go)L.push(`LOCATION:${icsTxt(it.go[0])}`);
+    if(it.a)L.push('BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${icsTxt((VERB[it.k]||'Toca')+': '+it.h+' a las '+it.t)}`,`TRIGGER:-PT${it.a}M`,'END:VALARM');
+    L.push('END:VEVENT');
+  }));
+  L.push('END:VCALENDAR');return L.join('\r\n');
+}
+let dl=null;
+(async()=>{try{dl=await window.claude?.use?.('downloads')}catch(e){}})();
+$('ics').addEventListener('click',async()=>{
+  const m=$('msg');
+  if(!dl){m.textContent='Desde aquí no se puede descargar. Abre el archivo viaje-italia.ics que te he mandado en el chat y pulsa «Añadir todo».';return}
+  try{await dl.save({filename:'viaje-italia.ics',data:new Blob([buildICS()],{type:'text/calendar'})});m.textContent='Abre el archivo y pulsa «Añadir todo» para guardar los avisos en el Calendario.'}
+  catch(e){m.textContent='No se ha guardado. Puedes usar el archivo viaje-italia.ics del chat.'}
+});
+$('copy').addEventListener('click',async()=>{
+  const x=D[sel];const t=`${x.w} ${+x.d.slice(8)} · ${x.n}\n`+x.it.map(i=>`${i.t} ${i.h}${i.x?' — '+i.x:''}`).join('\n');
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='Plan del día copiado.'}catch(e){$('msg').textContent='No se ha podido copiar.'}
+});
+
+// arranque: día de hoy, o el último elegido hoy
+let start=pickDefault();
+try{const s=JSON.parse(localStorage.getItem('italia-sel')||'null');if(s&&s.on===romeNow().date&&D[s.i])start=s.i}catch(e){}
+select(start,1);renderNow();
+let lastDate=romeNow().date;
+setInterval(()=>{const d=romeNow().date;if(d!==lastDate){lastDate=d;select(pickDefault(),1)}renderNow();markCurrent()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderNow();markCurrent()}});
+}
+</script>
+</body>
+</html>
