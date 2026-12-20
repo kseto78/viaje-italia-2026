@@ -197,3 +197,36 @@ alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dir
     else if(it.k==='metro'||it.k==='bus')it.b='metro';
   }));
 })();
+
+// Sitios económicos para comer con niños, por paso del plan (id = fecha_índice).
+// € ≈ 8–15 € por persona · €€ ≈ 15–25 €. Horarios de Navidad sin confirmar: llamad o mirad Google Maps antes.
+window.FOOD_NOTE='Para 4 (2 adultos y 2 niños). € ≈ 8–15 € por persona, €€ ≈ 15–25 €. En Italia el agua del grifo es buena y en la mesa suelen cobrar "coperto" (1–3 € por persona). Horarios de Navidad sin confirmar.';
+window.FOOD={
+'2026-12-24_6':[
+ {n:'Pizzeria Da Baffetto',d:'Via del Governo Vecchio 114, Roma',p:'€',t:'Pizza romana fina',x:'Clásica y barata, mesas compartidas. No reservan: id pronto (cola a mediodía).'},
+ {n:'Supplizio',d:'Via dei Banchi Vecchi 143, Roma',p:'€',t:'Supplì para llevar',x:'Croquetas de arroz con mozzarella: a los niños les encantan. Para comer de pie o en una plaza.'},
+ {n:'Forno Campo de\' Fiori',d:'Campo de\' Fiori 22, Roma',p:'€',t:'Pizza al corte',x:'Pizza blanca y roja al peso. 10 min a pie del Panteón.'},
+ {n:'Antico Forno Roscioli',d:'Via dei Chiavari 34, Roma',p:'€',t:'Panadería, pizza al corte',x:'Muy bueno y rápido. El 24 puede cerrar antes de lo normal.'}],
+'2026-12-24_8':[
+ {n:'Giolitti',d:'Via degli Uffici del Vicario 40, Roma',p:'€',t:'Heladería histórica',x:'Cerca del Panteón, de camino a Trevi. Precio sin confirmar (cucurucho pequeño, unos pocos euros).'},
+ {n:'Consejo para el helado',d:'gelateria artigianale Fontana di Trevi',p:'€',t:'Heladería',x:'En la misma plaza de Trevi es más caro. Buscad "gelato artigianale" con el helado tapado en cubetas metálicas, no en montañas de colores.'}],
+'2026-12-25_6':[
+ {n:'Pizzarium Bonci',d:'Via della Meloria 43, Roma',p:'€',t:'Pizza al corte',x:'Junto al metro Cipro. Muy famosa. Comprobad si abre el 25; si no, sirve para otro día cerca del Vaticano.'},
+ {n:'Il Sorpasso',d:'Via Properzio 31, Roma',p:'€€',t:'Bar de cocina romana',x:'Platos sencillos en Prati. Horario del 25 sin confirmar.'},
+ {n:'Plan B si todo está cerrado',d:'Via Cola di Rienzo, Roma',p:'€',t:'Bares abiertos',x:'El 25 cierra mucho: guardad algo de comida del supermercado del 24 por si acaso. Disotto ya está reservado a las 14:30.'}],
+'2026-12-26_6':[
+ {n:'Pizzeria Il Montino',d:'Vicolo del Monte 1, Pisa',p:'€',t:'Pizza y cecina',x:'La cecina es una torta fina de garbanzos típica de Pisa. Muy barata y de toda la vida.'},
+ {n:'L\'Ostellino',d:'Piazza Cavallotti 1, Pisa',p:'€',t:'Bocadillos',x:'Panini grandes a dos pasos de la Torre. Para llevar.'},
+ {n:'Gelateria De\' Coltelli',d:'Lungarno Pacinotti 23, Pisa',p:'€',t:'Heladería',x:'Junto al río, de camino a la estación.'}],
+'2026-12-27_3':[
+ {n:'Alle Carrette',d:'Via della Madonna dei Monti 95, Roma',p:'€',t:'Pizzería',x:'Pizza romana barata a 5 min del Foro. Buena para familias.'},
+ {n:'Zia Rosetta',d:'Via Urbana 54, Roma',p:'€',t:'Bocadillos pequeños',x:'Mini panini variados: los niños pueden elegir varios distintos.'},
+ {n:'La Taverna dei Fori Imperiali',d:'Via della Madonna dei Monti 9, Roma',p:'€€',t:'Trattoria',x:'Si queréis sentaros con calma. Conviene reservar.'},
+ {n:'Fatamorgana',d:'Piazza degli Zingari 5, Roma',p:'€',t:'Heladería',x:'Helado artesano en el corazón de Monti.'}],
+'2026-12-28_4':[
+ {n:'Pizza al corte en Santa Severa',d:'Santa Severa, Santa Marinella',p:'€',t:'Pizza / bocadillos',x:'Pueblo pequeño: en invierno abren pocos sitios. Mirad en el mapa qué hay abierto ese día o comprad en un supermercado de Santa Marinella para un pícnic en la playa.'},
+ {n:'Cafetería del castillo',d:'Castello di Santa Severa',p:'€',t:'Bar / cafetería',x:'Mirad al llegar si el bar del recinto está abierto. Horario de invierno sin confirmar.'}],
+'2026-12-28_8':[
+ {n:'Pizzeria del Ghetto',d:'Civitavecchia',p:'€',t:'Pizzería',x:'Recomendada por Gambero Rosso. Comprobad que abre a las 19:00.'},
+ {n:'Supermercado para cenar en el barco',d:'Supermercato Civitavecchia',p:'€',t:'Compra',x:'La opción más barata: bocadillos, fruta y agua para la noche del ferry.'}]
+};

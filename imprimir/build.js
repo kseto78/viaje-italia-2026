@@ -1,6 +1,6 @@
 const fs=require('fs');global.window={};const dir=process.argv[2];
 for(const f of ['data.js'])eval(fs.readFileSync(dir+'/'+f,'utf8'));
-const {TRIP:D,BUY,PHRASES,PLACES,STATIONS}=window;
+const {TRIP:D,BUY,PHRASES,PLACES,STATIONS}=window,FOOD=window.FOOD||{};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const K={tren:'Tren',metro:'Metro',bus:'Bus',coche:'Coche',barco:'Ferry',pie:'A pie',visita:'Visita',comida:'Comida',casa:'Casa',fijo:'Hora fija'};
 let h=`<!DOCTYPE html><html lang="es"><meta charset="utf-8"><title>Viaje a Italia</title><style>
@@ -29,8 +29,8 @@ D.forEach(x=>{
  h+=`<section class="day"><h2>${x.w} ${+x.d.slice(8)} de diciembre · ${esc(x.n)}</h2><p class="goal">${esc(x.goal)}</p><div class="chips">${x.fix.map(f=>`<span>${esc(f)}</span>`).join('')}</div><table>`;
  x.it.forEach((it,j)=>{
   const bs=[].concat(it.b||[]).map(k=>BUY[k]).filter(Boolean);
-  const pl=(it.p||[]).map(k=>PLACES[k]).filter(Boolean);
-  h+=`<tr><td class="c"><div class="box"></div></td><td class="t">${it.t}</td><td class="k">${K[it.k]}</td><td><b>${esc(it.h)}</b>${it.tag?` <span class="small">[${esc(it.tag)}]</span>`:''}${it.x?`<div class="n">${esc(it.x)}</div>`:''}${bs.map(b=>`<div class="buy"><b>${esc(b.l)}</b>${b.u?' · '+esc(b.u):''}${b.why?' — '+esc(b.why):''}</div>`).join('')}${pl.length?`<div class="n" style="margin-top:.8mm">${pl.map(p=>`<i>${esc(p.n)}:</i> ${esc(p.kid||p.i)}`).join(' ')}</div>`:''}</td></tr>`;
+  const pl=(it.p||[]).map(k=>PLACES[k]).filter(Boolean),fd=FOOD[x.d+'_'+j]||[];
+  h+=`<tr><td class="c"><div class="box"></div></td><td class="t">${it.t}</td><td class="k">${K[it.k]}</td><td><b>${esc(it.h)}</b>${it.tag?` <span class="small">[${esc(it.tag)}]</span>`:''}${it.x?`<div class="n">${esc(it.x)}</div>`:''}${bs.map(b=>`<div class="buy"><b>${esc(b.l)}</b>${b.u?' · '+esc(b.u):''}${b.why?' — '+esc(b.why):''}</div>`).join('')}${fd.length?`<div class="n" style="margin-top:.8mm"><b>Para comer barato:</b> ${fd.map(f=>`<i>${esc(f.n)}</i> (${esc(f.p)}, ${esc(f.t.toLowerCase())}${/,/.test(f.d)?', '+esc(f.d.split(',')[0]):''})`).join(' · ')}</div>`:''}${pl.length?`<div class="n" style="margin-top:.8mm">${pl.map(p=>`<i>${esc(p.n)}:</i> ${esc(p.kid||p.i)}`).join(' ')}</div>`:''}</td></tr>`;
   if(it.nx&&j<x.it.length-1)h+=`<tr><td colspan="4" class="nx">↓ ${esc(it.nx)}</td></tr>`;
  });
  h+=`</table>${(x.more||[]).map(([t,l])=>`<div class="more"><b>${esc(t)}:</b> ${l.map(esc).join(' ')}</div>`).join('')}</section>`;

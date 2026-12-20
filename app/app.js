@@ -154,6 +154,8 @@ const stationCard=k=>{const s=ST[k];return s?`<div class="card">${photo(k)}<div 
 const tixHtml=id=>(tickets[id]||[]).map((t,n)=>`<button class="th" data-tid="${esc(id)}" data-n="${n}" aria-label="Ver ${esc(t.name)}">${/^image\//.test(t.type)?`<img src="${esc(t.url)}" alt="">`:'PDF'}</button>`).join('');
 const addBtn=(id,l)=>assets?`<label class="add">${l}<input type="file" accept="image/*,application/pdf" data-up="${id}"></label>`:'';
 let sheetId=null;
+const foodHtml=id=>{const L=(window.FOOD||{})[id];if(!L)return '';
+  return `<div class="sec">Dónde comer barato</div><div class="info"><p class="tip" style="margin:0 0 8px">${esc(window.FOOD_NOTE||'')}</p>${L.map(f=>`<div class="food"><div class="fh"><b>${esc(f.n)}</b><span class="fp">${esc(f.p)}</span></div><div class="ft">${esc(f.t)}</div><p>${esc(f.x)}</p><a class="mini" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(f.n+', '+f.d)}" target="_blank" rel="noopener">${ic('map')}Ver en el mapa</a></div>`).join('')}</div>`};
 function openSheet(id){
   const r=itemById(id);if(!r)return;
   const keep=sheetId===id?$('pane').scrollTop:0;
@@ -164,6 +166,7 @@ function openSheet(id){
   ${it.x||it.a||it.nx?`<div class="info">${it.x?`<p>${esc(it.x)}</p>`:''}${it.a?`<p class="tip">Aviso ${it.a} min antes en el calendario</p>`:''}${it.nx?`<p class="tip">Hasta el siguiente paso: ${esc(it.nx)}</p>`:''}</div>`:''}
   <div class="btns">${it.go?`<a class="btn p" href="${esc(mapsUrl(it.go))}" target="_blank" rel="noopener">${ic('map')}Cómo llegar</a>`:''}<button class="btn" data-done="${id}" aria-pressed="${dn}">${dn?'Hecho':'Marcar hecho'}</button></div>
   ${it.tk?`<div class="sec">Billetes y reservas</div><div class="info"><div class="tix">${tixHtml(id)}${addBtn(id,nt?'Añadir otro':'Añadir billete')}</div>${!assets?'<p class="tip" style="margin:6px 0 0">Para guardar billetes abre la app desde Claude con tu cuenta.</p>':''}</div>`:''}
+  ${foodHtml(id)}
   ${buyHtml(x,it)}
   ${st?`<div class="sec">Cómo orientarse</div>${st}`:''}
   ${pl?`<div class="sec">Sobre este sitio</div>${pl}`:''}</div>`;
