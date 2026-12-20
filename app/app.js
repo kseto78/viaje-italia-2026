@@ -137,7 +137,7 @@ function buyList(x,it){
     let f=b.f;
     if(k==='trenitalia'){
       const m=it.h.match(/Tren (.+?) → (.+)$/)||[],tn=(it.x||'').match(/(?:Tren|RV) (\d+)/);
-      f=[['Origen',m[1]||''],['Destino',m[2]||''],['Fecha',`${+x.d.slice(8)}/12/2026`],['Hora',it.t+(tn?' · tren '+tn[1]:'')],['Pasajeros','2 adultos + 2 niños (11 y 8 años)'],['Tarifa','Regionale. Sin plaza asignada; vale cualquier regional del día'],['Después','Si es digital sin tren ni hora, haced el check-in en la app antes de subir']];
+      f=[['Origen',m[1]||''],['Destino',m[2]||''],['Fecha',`${+x.d.slice(8)}/12/2026`],['Hora',it.t+(tn?' · tren '+tn[1]:'')],['Pasajeros','2 adultos + 2 niños (11 y 8 años). De 4 a 11 años pagan la mitad'],['Tarifa','Regionale. Sin plaza asignada; vale cualquier regional del día'],['Después','Si es digital sin tren ni hora, haced el check-in en la app antes de subir']];
     }
     return {...b,f};
   }).filter(Boolean);
