@@ -10,20 +10,19 @@ window.TRIP = [
 {t:'21:30',k:'casa',h:'Entrada al alojamiento',x:'Permitida de 15:00 a 23:30. Avisad de que llegáis entre 21:30 y 22:00',tag:'Fijo',tk:1}],
 more:[['Recordatorios',['Desayuno del 24 traído de Barcelona o del barco.','Si el ferry se retrasa, hay margen hasta las 23:30. Si no, llamad al alojamiento desde el barco.']]]},
 
-{d:'2026-12-24',w:'Jue',n:'San Pedro y Trevi',goal:'San Pedro, Sant’Angelo, Navona, Panteón y Trevi (unos 3 km a pie). Vuelta a las 18:12 para la cena de Nochebuena.',fix:['Tren 9:46','Vuelta 17:12'],it:[
+{d:'2026-12-24',w:'Jue',n:'Coliseo, Foro y Trevi',goal:'Coliseo, Foro Romano y Palatino con vuestras entradas, comida rápida en Monti y Fontana di Trevi. Vuelta a las 17:12 para la cena de Nochebuena.',fix:['Tren 9:46','Coliseo 12:00','Vuelta 17:12'],it:[
 {t:'08:30',k:'casa',h:'Compra para el 24, el 25 y los desayunos',x:'Por la mañana: por la tarde cerrarán muchos supermercados',tag:'Pendiente',go:['supermercato Santa Marinella','walking'],nx:'Guardar la compra en casa e ir a la estación (distancia por confirmar)'},
-{t:'09:46',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:48. Tren 12781. Si para en Roma San Pietro, bajad allí',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
-{t:'11:00',k:'metro',h:'Metro A Termini → Ottaviano',x:'Dirección Battistini, 6 paradas',go:['Ottaviano metro Roma','transit'],s:['termini','ottaviano'],tk:1,nx:'15 min en metro y 10 min a pie hasta la plaza'},
-{t:'11:15',k:'visita',h:'Plaza de San Pedro, belén y árbol',x:'Control de seguridad. Basílica si la cola es corta',go:['Piazza San Pietro, Roma','walking'],p:['stpeter'],nx:'10 min a pie, 900 m'},
-{t:'12:00',k:'pie',h:'Via della Conciliazione y Castel Sant’Angelo (exterior)',go:['Castel Sant\'Angelo, Roma','walking'],p:['conciliazione','castel'],nx:'12 min a pie, 800 m'},
-{t:'12:30',k:'pie',h:'Puente de Sant’Angelo y Piazza Navona',x:'Mercadillo de Navidad',go:['Piazza Navona, Roma','walking'],p:['pontesa','navona'],nx:'8 min a pie, 500 m'},
-{t:'13:15',k:'comida',h:'Comida: Osteria da Fortunata (Panteón)',x:'Piazza della Rotonda 6. Tel. +39 06 6066 7391. Reserva: la de Corso Rinascimento 17',go:['Osteria da Fortunata, Piazza della Rotonda 6, Roma','walking'],tk:1,nx:'En la misma plaza'},
-{t:'14:45',k:'visita',h:'Panteón',x:'7 € adultos, gratis menores de 18. 9:00–19:00',go:['Pantheon, Roma','walking'],p:['pantheon'],tk:1,nx:'10 min a pie, 650 m'},
-{t:'15:30',k:'visita',h:'Fontana di Trevi y helado',go:['Fontana di Trevi, Roma','walking'],p:['trevi'],nx:'5 min a pie hasta el metro Barberini'},
+{t:'09:46',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:48. Tren 12781',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
+{t:'11:00',k:'metro',h:'Metro B Termini → Colosseo',x:'Dirección Laurentina, 2 paradas',go:['Colosseo metro Roma','transit'],s:['termini','colosseom'],tk:1,nx:'5 min en metro. Al salir, el Coliseo está enfrente'},
+{t:'11:15',k:'pie',h:'Arco de Constantino y vuelta al Coliseo por fuera',x:'Tiempo de margen antes de la entrada. Haced la foto ahora: dentro hay mucha gente',go:['Arco di Costantino, Roma','walking'],p:['constantino'],nx:'Estad en la cola de vuestra entrada a las 11:45'},
+{t:'12:00',k:'fijo',h:'Coliseo',x:'Entrada a las 12:00 con vuestros billetes (Coliseo, Foro y Palatino). Llegad 15 min antes por el control de seguridad. Unos 75 min',tag:'Reservado',a:30,go:['Colosseo, Roma','walking'],p:['colosseum'],tk:1,nx:'10 min a pie hasta Monti'},
+{t:'13:20',k:'comida',h:'Comida rápida en Monti',x:'Pizza al corte o bocadillos, unos 40 min. Abajo tenéis sitios baratos',go:['Rione Monti, Roma','walking'],p:['monti'],nx:'10 min a pie hasta la entrada del Foro (Via dei Fori Imperiali o Largo della Salara Vecchia)'},
+{t:'14:15',k:'visita',h:'Foro Romano y Palatino',x:'Con la misma entrada. Unos 90 min. Última entrada 15:30. Salid por el lado del Campidoglio o de Via dei Fori Imperiali',a:10,go:['Foro Romano, Roma','walking'],p:['forum','palatine'],tk:1,nx:'15–20 min a pie hasta Trevi, 1,2 km por Piazza Venezia'},
+{t:'16:05',k:'visita',h:'Fontana di Trevi y helado',x:'Moneda de espaldas con la mano derecha por encima del hombro izquierdo',go:['Fontana di Trevi, Roma','walking'],p:['trevi'],nx:'5 min a pie hasta el metro Barberini'},
 {t:'16:45',k:'metro',h:'Metro A Barberini → Termini',x:'Dirección Anagnina, 2 paradas',a:15,go:['Barberini metro Roma','walking'],s:['barberini'],tk:1,nx:'5 min en metro y 10 min hasta el andén'},
 {t:'17:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 18:12. Tren 4502. Reserva: 17:42 → 18:50',tag:'Fijo',a:20,s:['termini'],tk:1,nx:'1 h en tren'},
 {t:'18:15',k:'casa',h:'Cena de Nochebuena en casa'}],
-more:[['Si llueve',['Más tiempo dentro del Panteón y de San Pedro; Navona y Trevi rápidas.']]]},
+more:[['Si vais justos',['Recortad el Palatino y salid del Foro a las 15:30: Trevi queda a 15 min.']],['Si llueve',['Mantened el Coliseo con chubasquero, recortad el Foro y alargad la comida.']]]},
 
 {d:'2026-12-25',w:'Vie',n:'Navidad en Roma',goal:'Tridente por la mañana, comida de Navidad en Prati y luces por la tarde. Metro solo 8:30–13:00 y 16:30–21:00.',fix:['Tren 10:51','Disotto 14:30','Metro 8:30–13 y 16:30–21'],it:[
 {t:'10:51',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 11:50. RV 4127, solo festivos',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
@@ -53,17 +52,21 @@ more:[['Si llueve',['Saltad el Pincio, id por Via del Babuino y alargad la sobre
 {t:'20:00',k:'casa',h:'Llegada a casa',x:'Estimación'}],
 more:[['Si llueve o hay viento',['La Torre puede cerrar. Catedral, Baptisterio y Museo dell’Opera, y vuelta antes.']]]},
 
-{d:'2026-12-27',w:'Dom',n:'Roma antigua',goal:'Coliseo, Foro y Campidoglio. Última entrada al Foro 15:30.',fix:['Tren 9:39','Coliseo 11:30 (hora pendiente)'],it:[
+{d:'2026-12-27',w:'Dom',n:'San Pedro, Panteón y Boca de la Verdad',goal:'San Pedro, Sant’Angelo, Navona, Panteón, Campidoglio y la Boca de la Verdad (unos 5 km a pie). Domingo: Ángelus del Papa a las 12:00 en la plaza.',fix:['Tren 9:39','Ángelus 12:00','Vuelta 18:12'],it:[
 {t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, solo festivos',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h 10 min en tren'},
-{t:'11:00',k:'metro',h:'Metro B Termini → Colosseo',x:'Dirección Laurentina, 2 paradas',go:['Colosseo metro Roma','transit'],s:['termini','colosseom'],tk:1,nx:'5 min en metro. Al salir, el Coliseo está enfrente'},
-{t:'11:30',k:'fijo',h:'Coliseo',x:'75–90 min. Si al final es la visita guiada de Civitatis, ajustad la hora (se recomiendan las 13:30)',tag:'Hora pendiente',a:30,go:['Colosseo, Roma','walking'],p:['colosseum'],tk:1,nx:'10 min a pie hasta Monti'},
-{t:'13:00',k:'comida',h:'Comida en el barrio de Monti',x:'Informal',go:['Rione Monti, Roma','walking'],p:['monti'],nx:'10 min a pie hasta la entrada del Foro'},
-{t:'14:15',k:'visita',h:'Foro Romano y Palatino',x:'Unas 2 h. Última entrada 15:30',a:10,go:['Foro Romano, Roma','walking'],p:['forum','palatine'],tk:1,nx:'5 min a pie, cuesta arriba'},
-{t:'16:15',k:'visita',h:'Campidoglio y mirador sobre el Foro',go:['Piazza del Campidoglio, Roma','walking'],p:['campidoglio'],nx:'5 min a pie'},
-{t:'16:45',k:'visita',h:'Piazza Venezia y Vittoriano',x:'Exterior',go:['Altare della Patria, Roma','walking'],p:['vittoriano'],nx:'5 min hasta la parada del bus'},
-{t:'17:30',k:'bus',h:'Bus 64 o 40 a Termini',x:'Unos 15 min',a:10,go:['Roma Termini','transit'],s:['venezia'],tk:1,nx:'15–20 min en bus'},
+{t:'11:00',k:'metro',h:'Metro A Termini → Ottaviano',x:'Dirección Battistini, 6 paradas',go:['Ottaviano metro Roma','transit'],s:['termini','ottaviano'],tk:1,nx:'15 min en metro y 10 min a pie hasta la plaza'},
+{t:'11:30',k:'visita',h:'Plaza de San Pedro, belén y árbol',x:'Domingo: a las 12:00 el Papa reza el Ángelus desde la ventana (si está en Roma). Plaza muy llena: vigilad a los niños y las mochilas. Basílica después, si la cola es corta',go:['Piazza San Pietro, Roma','walking'],p:['stpeter'],nx:'10 min a pie, 900 m'},
+{t:'12:30',k:'pie',h:'Via della Conciliazione y Castel Sant’Angelo (exterior)',go:['Castel Sant\'Angelo, Roma','walking'],p:['conciliazione','castel'],nx:'12 min a pie, 800 m'},
+{t:'13:00',k:'pie',h:'Puente de Sant’Angelo y Piazza Navona',x:'Mercadillo de Navidad',go:['Piazza Navona, Roma','walking'],p:['pontesa','navona'],nx:'8 min a pie, 500 m'},
+{t:'13:30',k:'comida',h:'Comida: Osteria da Fortunata (Panteón)',x:'Piazza della Rotonda 6. Tel. +39 06 6066 7391. Si teníais reserva para el 24, cambiadla al 27',tag:'Cambiar reserva',go:['Osteria da Fortunata, Piazza della Rotonda 6, Roma','walking'],tk:1,nx:'En la misma plaza'},
+{t:'15:00',k:'visita',h:'Panteón',x:'Gratis menores de 18. Abre 9:00–19:00 (domingo, horario sin confirmar)',go:['Pantheon, Roma','walking'],p:['pantheon'],tk:1,nx:'10 min a pie, 700 m'},
+{t:'15:45',k:'visita',h:'Piazza Venezia y Vittoriano',x:'Exterior',go:['Altare della Patria, Roma','walking'],p:['vittoriano'],nx:'5 min a pie, escalinata'},
+{t:'16:00',k:'visita',h:'Campidoglio y mirador sobre el Foro',go:['Piazza del Campidoglio, Roma','walking'],p:['campidoglio'],nx:'10 min a pie, 800 m'},
+{t:'16:20',k:'visita',h:'Boca de la Verdad',x:'En el pórtico de Santa Maria in Cosmedin. Suele haber cola corta; cierra hacia las 17:00 en invierno (sin confirmar). Donativo voluntario',a:10,go:['Bocca della Verità, Roma','walking'],p:['bocca'],nx:'5 min a pie hasta el Circo Massimo'},
+{t:'17:00',k:'pie',h:'Circo Massimo',x:'Vistas al Palatino. Metro al final de la explanada',go:['Circo Massimo metro Roma','walking'],p:['circomassimo'],nx:'10 min a pie hasta el metro'},
+{t:'17:20',k:'metro',h:'Metro B Circo Massimo → Termini',x:'Dirección Rebibbia o Jonio, 4 paradas',a:10,go:['Circo Massimo metro Roma','walking'],s:['circomassimom','termini'],tk:1,nx:'10 min en metro y 15 min hasta el andén'},
 {t:'18:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:10. RV 4138. Reserva: 20:12 → 21:08',tag:'Fijo',a:20,s:['termini'],tk:1}],
-more:[['Si sobra tiempo',['Bocca della Verità y Circo Massimo, a 800 m del Campidoglio.']],['Si llueve',['Mantened el Coliseo con chubasquero, recortad el Foro y alargad la comida.']]]},
+more:[['Si vais justos',['Saltad el Campidoglio y bajad directos desde Piazza Venezia a la Boca de la Verdad (15 min).']],['Si llueve',['Más tiempo dentro de San Pedro y del Panteón; la Boca de la Verdad está bajo techo.']]]},
 
 {d:'2026-12-28',w:'Lun',n:'Costa y ferry',goal:'Día tranquilo con el coche cargado. En el puerto a las 19:15; límite de check-in 20:00.',fix:['Salida casa 10:00','Check-in 20:00','Ferry 22:00'],it:[
 {t:'09:30',k:'casa',h:'Maletas al coche y salida del alojamiento',x:'Límite 10:00',tag:'Fijo',a:30,nx:'5 min hasta el paseo marítimo'},
@@ -103,6 +106,9 @@ colosseum:{n:'Coliseo',i:'Anfiteatro Flavio, inaugurado por el emperador Tito en
 monti:{n:'Barrio de Monti',i:'El barrio más antiguo de Roma. En época romana era la Suburra, una zona popular y bulliciosa junto a los foros. Hoy tiene calles estrechas, plazas pequeñas y muchas trattorias.'},
 forum:{n:'Foro Romano',i:'Durante siglos fue el centro de la vida de Roma: templos, tribunales, el Senado y mercados. Por la Via Sacra desfilaban los generales victoriosos. En el templo de Julio César se quemó su cuerpo en el año 44 a. C.',kid:'Buscad el Arco de Tito: en sus relieves se ve a soldados romanos llevándose un gran candelabro de siete brazos.'},
 palatine:{n:'Palatino',i:'Según la leyenda, aquí fundó Rómulo la ciudad en el 753 a. C. Después los emperadores construyeron sus palacios en esta colina; de «Palatino» viene la palabra «palacio».',kid:'Desde arriba se ve el Circo Máximo, donde corrían las cuadrigas.'},
+constantino:{n:'Arco de Constantino',i:'Arco triunfal del año 315 que celebra la victoria de Constantino en el Puente Milvio. Muchos de sus relieves se reaprovecharon de monumentos más antiguos de Trajano, Adriano y Marco Aurelio.',kid:'Buscad las cabezas de los emperadores: algunas se cambiaron para que todas se parecieran a Constantino.'},
+bocca:{n:'Boca de la Verdad',i:'Gran disco de mármol con cara de dios del río, seguramente una tapa de alcantarilla romana del siglo I. Está en el pórtico de Santa Maria in Cosmedin desde el siglo XVII. La leyenda dice que muerde la mano de quien miente.',kid:'Por turnos, meted la mano y decid algo verdadero... o algo falso, a ver qué pasa. Salió en la película Vacaciones en Roma.'},
+circomassimo:{n:'Circo Massimo',i:'Aquí se celebraban las carreras de cuadrigas. Cabían unas 150.000 personas, más que en cualquier estadio de fútbol actual. Hoy es una gran explanada de hierba.',kid:'Medía unos 600 metros: echad una carrera corta como si fuerais carros romanos.'},
 campidoglio:{n:'Piazza del Campidoglio',i:'Miguel Ángel diseñó esta plaza en el siglo XVI sobre la colina más sagrada de la Roma antigua. En el centro hay una copia de la estatua ecuestre de Marco Aurelio. Hoy es el ayuntamiento de Roma.',kid:'Buscad la loba que amamanta a Rómulo y Remo, el símbolo de Roma.',tip:'Detrás del palacio del ayuntamiento hay un mirador gratuito sobre todo el Foro.'},
 vittoriano:{n:'Vittoriano',i:'Monumento a Víctor Manuel II, primer rey de la Italia unida, terminado en 1935. Guarda la tumba del Soldado Desconocido, vigilada siempre por dos soldados. Los romanos lo llaman «la máquina de escribir» o «la tarta de boda».',tip:'Hay una terraza panorámica en lo alto con ascensor de pago.'},
 miracoli:{n:'Piazza dei Miracoli',i:'Prado verde donde se reúnen la Catedral, el Baptisterio, el Campanario (la Torre) y el Camposanto. Es Patrimonio de la Humanidad desde 1987. El nombre de «plaza de los milagros» se lo dio el escritor Gabriele D’Annunzio.'},
@@ -128,6 +134,7 @@ spagnam:{n:'Metro Spagna',st:['La salida a Piazza di Spagna es por un pasillo la
 barberini:{n:'Metro Barberini',st:['Entrada en Piazza Barberini, junto a la Fuente del Tritón.','Dirección Anagnina: Repubblica y luego Termini.','Si estuviera cerrada, id a pie hasta Repubblica (10 min) o hasta Termini (20 min).']},
 cipro:{n:'Metro Cipro',st:['Está a unos 300 m del restaurante Disotto.','Dirección Anagnina: Ottaviano, Lepanto, Flaminio y Spagna.','El día 25 el metro vuelve a funcionar desde las 16:30.']},
 colosseom:{n:'Metro Colosseo',st:['Al salir a la calle tenéis el Coliseo enfrente.','Para volver a Termini: dirección Rebibbia o Jonio, 2 paradas.']},
+circomassimom:{n:'Metro Circo Massimo',st:['La entrada está en el extremo del Circo Massimo más cercano a la FAO (Viale Aventino).','Línea B, dirección Rebibbia o Jonio: 4 paradas hasta Termini.','En Termini seguid los carteles de Treni: el andén del regional suele estar al fondo.']},
 venezia:{n:'Bus en Piazza Venezia',st:['Los buses 64 y 40 van a Termini desde las paradas de Piazza Venezia y Via del Plebiscito.','Validad el billete al subir o pagad con tarjeta contactless en la máquina del bus, una por persona.','El 64 es famoso por los carteristas: mochilas delante.']},
 pisapark:{n:'Aparcamiento en Pisa',st:['Poned el navegador directo al aparcamiento, no al centro: el centro es ZTL con cámaras y multa automática.','Guardad una foto del sitio donde dejáis el coche y del ticket.','Seguid las indicaciones a «Piazza dei Miracoli» o «Torre», unos 10 minutos a pie.']},
 port:{n:'Puerto de Civitavecchia',st:['El puerto es grande: seguid las indicaciones de «Grimaldi Lines» y de embarque.','Con coche, id directos a la zona de embarque de Grimaldi y tened a mano la reserva y los DNI.','Check-in como tarde a las 20:00 el día 28; la salida es a las 22:00.','En el barco no se puede volver al garaje: subid con la mochila de noche.']}
@@ -179,18 +186,18 @@ window.BUY = {
 trenitalia:{l:'Trenitalia',u:'https://www.trenitalia.com/',why:'Billete regional, sin plaza asignada. También en la app de Trenitalia o en la máquina de la estación.'},
 metro:{l:'ATAC (metro y bus de Roma)',u:'https://www.atac.roma.it/',why:'No hace falta comprar antes: pasad la tarjeta contactless por el torno, una por persona. También hay billetes BIT en máquinas y estancos.',f:[['Qué hacer','Acercar la tarjeta o el móvil al lector del torno'],['Cuántas','Una tarjeta distinta por cada adulto'],['Niños','El de 8 años va gratis (menores de 10 con un adulto que paga). El de 11 paga: billete BIT de 1,50 € o su propia tarjeta']]},
 birg:{l:'BIRG (billete de día de Lazio)',u:'https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html',why:'Comparado con billetes sueltos: casi no compensa. Por adulto y día en Roma, sueltos ≈ 13–14,50 € (tren 5 € ida y 5 € vuelta + 2 o 3 viajes de metro de 1,50 €). El BIRG cuesta 11,50 € si Santa Marinella está a 4 zonas o 14 € si está a 5 (zonas sin confirmar). Para los niños NO: en tren pagan la mitad y el de 8 no paga metro. Solo si la máquina marca 4 zonas, compradlo para los 2 adultos (ahorro ≈ 4 € al día).',f:[['Dónde','Máquina verde de Trenitalia en la estación de Santa Marinella, o estanco'],['Producto','Biglietti integrati › BIRG'],['Zonas','Origen Santa Marinella, destino Roma. Mirad cuántas zonas marca y el precio'],['Cuántos','2, uno por adulto. Los niños, billete de tren reducido'],['Validar','Antes de subir al primer tren, en la máquina del andén. Vale hasta las 24:00 de ese día'],['Incluye','Tren regional, metro, bus y tranvía de Roma. No vale para Fiumicino']]},
-colosseo:{l:'Parco archeologico del Colosseo (oficial)',u:'https://colosseo.it/biglietti/colosseo-foro-romano-palatino/',why:'Entrada oficial Coliseo + Foro Romano + Palatino. Es nominativa y se piden los documentos en la entrada.',f:[['Billete','Colosseo – Foro Romano – Palatino'],['Fecha','Domingo 27/12/2026'],['Hora de entrada','11:30 (o la de Civitatis si vais con guía)'],['Entradas','2 adultos (intero) + 2 menores (gratuito, se reserva igual)'],['Nombres','Nombre y apellidos de los 4, como en el DNI'],['Email','El vuestro: allí llega el PDF con el código QR']]},
+colosseo:{l:'Parco archeologico del Colosseo (oficial)',u:'https://colosseo.it/biglietti/colosseo-foro-romano-palatino/',why:'Ya tenéis las entradas para el jueves 24 a las 12:00. Son nominativas: llevad el DNI de los 4. Guardad aquí el PDF o el QR.',f:[['Billete','Colosseo – Foro Romano – Palatino'],['Fecha','Jueves 24/12/2026'],['Hora de entrada','12:00 (comprado)'],['Entradas','2 adultos (intero) + 2 menores (gratuito, se reserva igual)'],['Nombres','Nombre y apellidos de los 4, como en el DNI'],['Email','El vuestro: allí llega el PDF con el código QR']]},
 civitatis:{l:'Civitatis (visita guiada, alternativa)',u:'https://www.civitatis.com/es/roma/',why:'Si preferís la visita guiada en español al Coliseo.',f:[['Actividad','Visita guiada al Coliseo, Foro y Palatino'],['Fecha','27/12/2026'],['Hora','Se recomiendan las 13:30'],['Personas','2 adultos + 2 niños (11 y 8 años)']]},
 torre:{l:'Opera della Primaziale Pisana (oficial)',u:'https://www.opapisa.it/',why:'Entradas de la Torre con hora fija. Los niños de 8 y 11 años pueden subir acompañados.',f:[['Billete','Torre Pendente (puede incluir la Catedral)'],['Fecha','Sábado 26/12/2026'],['Hora','11:45'],['Entradas','4 personas: 2 adultos y 2 niños'],['Email','Allí llega el billete con el código'],['Ojo','Llegad 15 min antes y dejad bolsos en la consigna']]},
 pantheon:{l:'Panteón (Ministerio de Cultura)',u:'https://cultura.gov.it/luogo/pantheon',why:'Se puede comprar en la taquilla o reservar online desde la página oficial.',f:[['Fecha','Jueves 24/12/2026'],['Hora','14:45'],['Entradas','2 adultos de pago + 2 menores de 18 gratis'],['Pago','Tarjeta']]},
 disotto:{l:'TheFork (reserva de Disotto)',u:'https://www.thefork.es/',why:'Ya está reservado a las 14:30. Aquí podéis consultar o cambiar la reserva.',f:[['Restaurante','Disotto, Via Ruggero di Lauria 26, Roma'],['Fecha y hora','Viernes 25/12/2026, 14:30'],['Personas','4 (2 adultos y 2 niños)']]},
-fortunata:{l:'Osteria da Fortunata',why:'Reserva por teléfono: +39 06 6066 7391.',f:[['Qué decir','Un tavolo per quattro, giovedì 24 alle 13:15'],['Nombre','El vuestro'],['Niños','Due bambini di 11 e 8 anni']]},
+fortunata:{l:'Osteria da Fortunata',why:'Reserva por teléfono: +39 06 6066 7391. Si reservasteis para el 24, llamad para pasarla al domingo 27.',f:[['Qué decir','Un tavolo per quattro, domenica 27 alle 13:30'],['Nombre','El vuestro'],['Niños','Due bambini di 11 e 8 anni']]},
 severa:{l:'Castello di Santa Severa',u:'https://www.castellodisantasevera.it/',why:'Entrada en taquilla; las atracciones de Navidad pueden tener entrada aparte.'},
 grimaldi:{l:'Grimaldi Lines (gestionar reserva)',u:'https://www.grimaldi-lines.com/es/',why:'Para consultar la reserva, imprimir la tarjeta de embarque o cambiar datos.',f:[['Código de reserva','El del email de confirmación'],['Apellido','El del titular de la reserva'],['Vehículo','Matrícula del coche, si embarca']]},
 alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dirección: Via Aurelia 507, Santa Marinella.'}
 };
 (function(){
-  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_6':'fortunata','2026-12-24_7':'pantheon','2026-12-25_6':'disotto','2026-12-26_3':'torre','2026-12-26_4':'torre','2026-12-26_5':'torre','2026-12-27_2':['colosseo','civitatis'],'2026-12-27_4':'colosseo','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
+  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-27_5':'fortunata','2026-12-27_6':'pantheon','2026-12-25_6':'disotto','2026-12-26_3':'torre','2026-12-26_4':'torre','2026-12-26_5':'torre','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
   window.TRIP.forEach(x=>x.it.forEach((it,j)=>{
     const id=x.d+'_'+j;
     if(map[id])it.b=map[id];
@@ -203,13 +210,13 @@ alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dir
 // € ≈ 8–15 € por persona · €€ ≈ 15–25 €. Horarios de Navidad sin confirmar: llamad o mirad Google Maps antes.
 window.FOOD_NOTE='Para 4 (2 adultos y 2 niños). € ≈ 8–15 € por persona, €€ ≈ 15–25 €. En Italia el agua del grifo es buena y en la mesa suelen cobrar "coperto" (1–3 € por persona). Horarios de Navidad sin confirmar.';
 window.FOOD={
-'2026-12-24_6':[
+'2026-12-27_5':[
  {n:'Pizzeria Da Baffetto',d:'Via del Governo Vecchio 114, Roma',p:'€',t:'Pizza romana fina',x:'Clásica y barata, mesas compartidas. No reservan: id pronto (cola a mediodía).'},
  {n:'Supplizio',d:'Via dei Banchi Vecchi 143, Roma',p:'€',t:'Supplì para llevar',x:'Croquetas de arroz con mozzarella: a los niños les encantan. Para comer de pie o en una plaza.'},
  {n:'Forno Campo de\' Fiori',d:'Campo de\' Fiori 22, Roma',p:'€',t:'Pizza al corte',x:'Pizza blanca y roja al peso. 10 min a pie del Panteón.'},
  {n:'Antico Forno Roscioli',d:'Via dei Chiavari 34, Roma',p:'€',t:'Panadería, pizza al corte',x:'Muy bueno y rápido. El 24 puede cerrar antes de lo normal.'}],
-'2026-12-24_8':[
- {n:'Giolitti',d:'Via degli Uffici del Vicario 40, Roma',p:'€',t:'Heladería histórica',x:'Cerca del Panteón, de camino a Trevi. Precio sin confirmar (cucurucho pequeño, unos pocos euros).'},
+'2026-12-24_7':[
+ {n:'Giolitti',d:'Via degli Uffici del Vicario 40, Roma',p:'€',t:'Heladería histórica',x:'A 10 min de Trevi, cerca del Panteón. Precio sin confirmar (cucurucho pequeño, unos pocos euros).'},
  {n:'Consejo para el helado',d:'gelateria artigianale Fontana di Trevi',p:'€',t:'Heladería',x:'En la misma plaza de Trevi es más caro. Buscad "gelato artigianale" con el helado tapado en cubetas metálicas, no en montañas de colores.'}],
 '2026-12-25_6':[
  {n:'Pizzarium Bonci',d:'Via della Meloria 43, Roma',p:'€',t:'Pizza al corte',x:'Junto al metro Cipro. Muy famosa. Comprobad si abre el 25; si no, sirve para otro día cerca del Vaticano.'},
@@ -219,10 +226,10 @@ window.FOOD={
  {n:'Pizzeria Il Montino',d:'Vicolo del Monte 1, Pisa',p:'€',t:'Pizza y cecina',x:'La cecina es una torta fina de garbanzos típica de Pisa. Muy barata y de toda la vida.'},
  {n:'L\'Ostellino',d:'Piazza Cavallotti 1, Pisa',p:'€',t:'Bocadillos',x:'Panini grandes a dos pasos de la Torre. Para llevar.'},
  {n:'Gelateria De\' Coltelli',d:'Lungarno Pacinotti 23, Pisa',p:'€',t:'Heladería',x:'Junto al río, de camino a la estación.'}],
-'2026-12-27_3':[
+'2026-12-24_5':[
  {n:'Alle Carrette',d:'Via della Madonna dei Monti 95, Roma',p:'€',t:'Pizzería',x:'Pizza romana barata a 5 min del Foro. Buena para familias.'},
  {n:'Zia Rosetta',d:'Via Urbana 54, Roma',p:'€',t:'Bocadillos pequeños',x:'Mini panini variados: los niños pueden elegir varios distintos.'},
- {n:'La Taverna dei Fori Imperiali',d:'Via della Madonna dei Monti 9, Roma',p:'€€',t:'Trattoria',x:'Si queréis sentaros con calma. Conviene reservar.'},
+ {n:'La Taverna dei Fori Imperiali',d:'Via della Madonna dei Monti 9, Roma',p:'€€',t:'Trattoria',x:'Solo si os sobra tiempo: con la entrada al Foro a las 14:15, mejor algo rápido.'},
  {n:'Fatamorgana',d:'Piazza degli Zingari 5, Roma',p:'€',t:'Heladería',x:'Helado artesano en el corazón de Monti.'}],
 '2026-12-28_4':[
  {n:'Pizza al corte en Santa Severa',d:'Santa Severa, Santa Marinella',p:'€',t:'Pizza / bocadillos',x:'Pueblo pequeño: en invierno abren pocos sitios. Mirad en el mapa qué hay abierto ese día o comprad en un supermercado de Santa Marinella para un pícnic en la playa.'},
