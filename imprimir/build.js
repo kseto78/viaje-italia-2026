@@ -21,7 +21,7 @@ td.t{width:13mm;font-weight:700}td.k{width:16mm;color:#777;font-size:9pt}td.c{wi
 .small{font-size:8.5pt;color:#777}
 .blank{border-bottom:.3mm solid #999;height:7mm}
 </style>
-<div class="cover"><h1>Italia en familia</h1><p><b>23–28 de diciembre de 2026</b> · Santa Marinella, Roma, Pisa y Civitavecchia</p><p>Ferry ida: Barcelona 22/12 23:00 → Civitavecchia 23/12 20:00 · Vuelta: Civitavecchia 28/12 22:00 (check-in hasta 20:00) → Barcelona 29/12 19:00</p><p>Alojamiento: Via Aurelia 507, 00058 Santa Marinella · Entrada 23/12 15:00–23:30 · Salida 28/12 antes de 10:00</p></div>
+<div class="cover"><h1>Italia en familia</h1><p><b>23–28 de diciembre de 2026</b> · Santa Marinella, Roma y Civitavecchia</p><p>Ferry ida: Barcelona 22/12 23:00 → Civitavecchia 23/12 20:00 · Vuelta: Civitavecchia 28/12 22:00 (check-in hasta 20:00) → Barcelona 29/12 19:00</p><p>Alojamiento: Via Aurelia 507, 00058 Santa Marinella · Entrada 23/12 15:00–23:30 · Salida 28/12 antes de 10:00</p></div>
 <h3>Resumen</h3><table>${D.map(x=>`<tr><td class="t">${x.w} ${+x.d.slice(8)}</td><td><b>${esc(x.n)}</b> — ${esc(x.goal)}</td><td style="width:55mm" class="n">${x.fix.map(esc).join(' · ')}</td></tr>`).join('')}</table>
 <h3>Reservas y compras</h3><table class="f">${Object.values(BUY).filter(b=>b.u).map(b=>`<tr><th>${esc(b.l)}</th><td>${esc(b.u)}</td></tr>`).join('')}</table>
 <p class="small">Horas de Italia. Trenes según un agregador no oficial: confirmadlos en Trenitalia la víspera. Plan del 20/12/2026.</p>`;

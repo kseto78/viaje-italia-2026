@@ -24,32 +24,26 @@ more:[['Recordatorios',['Desayuno del 24 traído de Barcelona o del barco.','Si 
 {t:'18:15',k:'casa',h:'Cena de Nochebuena en casa'}],
 more:[['Si vais justos',['Recortad el Palatino y salid del Foro a las 15:30: Trevi queda a 15 min.']],['Si llueve',['Mantened el Coliseo con chubasquero, recortad el Foro y alargad la comida.']]]},
 
-{d:'2026-12-25',w:'Vie',n:'Navidad en Roma',goal:'Tridente por la mañana, comida de Navidad en Sistina 52 (encima de la Plaza de España) y luces por la tarde. Metro solo 8:30–13:00 y 16:30–21:00: hoy todo es a pie.',fix:['Tren 10:51','Sistina 52 14:30','Metro 8:30–13 y 16:30–21'],it:[
-{t:'10:51',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 11:50. RV 4127, solo festivos',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
-{t:'12:00',k:'metro',h:'Metro A Termini → Spagna',x:'Dirección Battistini, 3 paradas. Funciona hasta las 13:00',a:10,go:['Spagna metro Roma','transit'],s:['termini','spagnam'],tk:1,nx:'10 min en metro y el pasillo de salida'},
+{d:'2026-12-25',w:'Vie',n:'Navidad tranquila en la costa',goal:'Día sin prisas por Santa Marinella y comida de Navidad fuera, en Civitavecchia o un pueblo cercano (restaurante por decidir, unos 150 € para los cuatro).',fix:['Comida 13:30 (por decidir)','Sin trenes'],it:[
+{t:'10:30',k:'pie',h:'Paseo marítimo y Castello Odescalchi (exterior)',x:'Desayuno sin prisas y paseo junto al mar',go:['Castello Odescalchi, Santa Marinella','walking'],p:['smarinella','odescalchi'],nx:'Volver a casa a por el coche'},
+{t:'13:00',k:'coche',h:'Coche al restaurante',x:'Civitavecchia está a 20 min; Santa Severa a 10 min. Aparcad cerca del restaurante',a:15,go:['Civitavecchia','driving'],nx:'10–25 min en coche, según el sitio'},
+{t:'13:30',k:'fijo',h:'Comida de Navidad (restaurante por decidir)',x:'Elegid uno de los sitios que os propongo en el chat y reservad: el 25 se llena todo. Cambiad aquí la hora si es otra',tag:'Por decidir',a:30,nx:'Después, paseo para bajar la comida'},
+{t:'16:00',k:'pie',h:'Paseo por el puerto de Civitavecchia',x:'Forte Michelangelo y Piazza Leandra, si coméis allí. Si coméis en otro sitio, paseo por la playa',go:['Forte Michelangelo, Civitavecchia','walking'],p:['forte','civitavecchia'],nx:'20 min en coche hasta casa'},
+{t:'17:30',k:'casa',h:'Vuelta a casa y tarde tranquila',x:'Preparad la mochila para Roma: mañana tren de las 10:51'}],
+more:[['Recordatorios',['Llamad hoy para cambiar la reserva de Sistina 52 al sábado 26 a las 14:30.','Si no reserváis, el 25 casi todo está cerrado: llevad algo de comida en el coche.']]]},
+
+{d:'2026-12-26',w:'Sáb',n:'Roma: Plaza de España y luces',goal:'Tridente por la mañana, comida en Sistina 52 (encima de la Plaza de España) y luces por la tarde. Santo Stefano es festivo: trenes con horario festivo y metro con horario de festivo, todo el día.',fix:['Tren 10:51','Sistina 52 14:30 (cambiar reserva)','Festivo'],it:[
+{t:'10:51',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 11:50. RV 4127, solo festivos. Santo Stefano es festivo: confirmad el tren en la app de Trenitalia antes de salir',tag:'Confirmar',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
+{t:'12:00',k:'metro',h:'Metro A Termini → Spagna',x:'Dirección Battistini, 3 paradas',a:10,go:['Spagna metro Roma','transit'],s:['termini','spagnam'],tk:1,nx:'10 min en metro y el pasillo de salida'},
 {t:'12:15',k:'visita',h:'Piazza di Spagna y Trinità dei Monti',go:['Piazza di Spagna, Roma','walking'],p:['steps'],nx:'12 min a pie, 900 m'},
 {t:'12:45',k:'pie',h:'Via del Babuino hasta Piazza del Popolo',go:['Piazza del Popolo, Roma','walking'],p:['babuino','popolo'],nx:'10 min de escaleras'},
 {t:'13:15',k:'visita',h:'Mirador del Pincio',x:'Con calma: hay tiempo hasta la comida',go:['Terrazza del Pincio, Roma','walking'],p:['pincio'],nx:'15 min a pie, 1 km por Viale della Trinità dei Monti'},
-{t:'14:10',k:'pie',h:'Paseo por Villa Medici hasta Via Sistina',x:'Por arriba, sin bajar escaleras: Pincio → Villa Medici → Trinità dei Monti → Via Sistina',a:10,go:['Via Sistina 52, Roma','walking'],nx:'Llegáis a las 14:25'},
-{t:'14:30',k:'fijo',h:'Comida de Navidad en Sistina 52',x:'Via Sistina 52, a 2 min de lo alto de la escalinata de la Plaza de España',tag:'Reservado',a:45,go:['Sistina 52, Via Sistina 52, Roma','walking'],tk:1,nx:'2 min a pie hasta la escalinata'},
+{t:'14:10',k:'pie',h:'Paseo por Villa Medici hasta Via Sistina',x:'Por arriba, sin bajar escaleras (también hay metro hoy, pero no hace falta): Pincio → Villa Medici → Trinità dei Monti → Via Sistina',a:10,go:['Via Sistina 52, Roma','walking'],nx:'Llegáis a las 14:25'},
+{t:'14:30',k:'fijo',h:'Comida en Sistina 52',x:'Pasad la reserva del 25 al sábado 26 a las 14:30. Via Sistina 52, a 2 min de lo alto de la escalinata de la Plaza de España',tag:'Cambiar reserva',a:45,go:['Sistina 52, Via Sistina 52, Roma','walking'],tk:1,nx:'2 min a pie hasta la escalinata'},
 {t:'16:30',k:'pie',h:'Escalinata, Via Condotti y Via del Corso con luces',x:'Bajad la escalinata y seguid por Condotti y el Corso hasta Piazza Colonna, 1 km',go:['Piazza Colonna, Roma','walking'],p:['steps','condotti','corso','colonna'],nx:'10 min a pie hasta el metro Barberini'},
-{t:'17:45',k:'metro',h:'Metro A Barberini → Termini',x:'Dirección Anagnina, 2 paradas. Ya funciona desde las 16:30',a:15,go:['Barberini metro Roma','walking'],s:['barberini'],tk:1,nx:'5 min en metro y 10 min hasta el andén'},
-{t:'18:42',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:51. Tren 12542. Reserva: 20:12 → 21:08',tag:'Fijo',a:20,s:['termini'],tk:1}],
-more:[['Si llueve',['Saltad el Pincio, id por Via del Babuino y alargad la sobremesa.']],['Por si acaso',['Llevad algo comprado el 24 por si fallara el restaurante.','Panteón y Coliseo cierran hoy.']]]},
-
-{d:'2026-12-26',w:'Sáb',n:'Pisa',goal:'Piazza dei Miracoli con subida a la Torre y paseo por el centro. 276 km por trayecto.',fix:['Salida 7:30','Torre 11:45','Evitar ZTL'],it:[
-{t:'07:30',k:'coche',h:'Salida de Santa Marinella',a:30,go:['Via Pietrasantina, Pisa','driving'],nx:'1 h 30 min hasta la parada'},
-{t:'09:00',k:'coche',h:'Parada de 20 min en ruta',x:'Café y baño',nx:'1 h 45 min hasta Pisa'},
-{t:'10:45',k:'coche',h:'Aparcar fuera de la ZTL',x:'Propuesta: aparcamiento de Via Pietrasantina. Navegador directo al parking',tag:'Pendiente',go:['Via Pietrasantina, Pisa','driving'],s:['pisapark'],tk:1,nx:'10 min a pie hasta la plaza'},
-{t:'11:00',k:'visita',h:'Piazza dei Miracoli y Catedral',x:'Catedral gratis con cupón horario',go:['Piazza dei Miracoli, Pisa','walking'],p:['miracoli','duomopisa'],tk:1,nx:'En la misma plaza'},
-{t:'11:45',k:'fijo',h:'Subida a la Torre',x:'251 escalones, 30 min. DNI de los niños',tag:'Reservar',a:30,go:['Torre di Pisa','walking'],p:['tower'],tk:1,nx:'En la misma plaza'},
-{t:'12:30',k:'visita',h:'Baptisterio o Camposanto',x:'Solo si el billete lo incluye',p:['baptistery','camposanto'],tk:1,nx:'15 min a pie hasta Borgo Stretto, 1 km'},
-{t:'13:30',k:'comida',h:'Comida hacia Borgo Stretto',x:'Pizza o cecina. Sin reserva',go:['Borgo Stretto, Pisa','walking'],p:['borgostretto'],nx:'5 min a pie'},
-{t:'15:00',k:'pie',h:'Piazza dei Cavalieri, Borgo Stretto y Ponte di Mezzo',x:'1,5 km a pie',go:['Piazza dei Cavalieri, Pisa','walking'],p:['cavalieri','pontemezzo'],nx:'20 min a pie hasta el coche'},
-{t:'16:15',k:'pie',h:'Vuelta andando al coche',a:10,go:['Via Pietrasantina, Pisa','walking']},
-{t:'16:45',k:'coche',h:'Salida hacia Santa Marinella',x:'Con una parada de 20 min',a:15,go:['Via Aurelia 507, 00058 Santa Marinella','driving'],nx:'Unas 3 h con la parada'},
-{t:'20:00',k:'casa',h:'Llegada a casa',x:'Estimación'}],
-more:[['Si llueve o hay viento',['La Torre puede cerrar. Catedral, Baptisterio y Museo dell’Opera, y vuelta antes.']]]},
+{t:'17:45',k:'metro',h:'Metro A Barberini → Termini',x:'Dirección Anagnina, 2 paradas',a:15,go:['Barberini metro Roma','walking'],s:['barberini'],tk:1,nx:'5 min en metro y 10 min hasta el andén'},
+{t:'18:42',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:51. Tren 12542. Reserva: 20:12 → 21:08. Horario de festivo: confirmadlo',tag:'Confirmar',a:20,s:['termini'],tk:1}],
+more:[['Si llueve',['Saltad el Pincio, id por Via del Babuino y alargad la sobremesa.']],['Hoy es festivo',['Abren muchas tiendas del centro, pero no todas. Llevad agua y algo de picar.']]]},
 
 {d:'2026-12-27',w:'Dom',n:'San Pedro, Panteón y Boca de la Verdad',goal:'San Pedro, Sant’Angelo, Navona, Panteón, Campidoglio y la Boca de la Verdad (unos 5 km a pie). Domingo: Ángelus del Papa a las 12:00 en la plaza.',fix:['Tren 9:39','Ángelus 12:00','Vuelta 18:12'],it:[
 {t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, solo festivos',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h 10 min en tren'},
@@ -186,20 +180,19 @@ trenitalia:{l:'Trenitalia',u:'https://www.trenitalia.com/',why:'Billete regional
 metro:{l:'ATAC (metro y bus de Roma)',u:'https://www.atac.roma.it/',why:'No hace falta comprar antes: pasad la tarjeta contactless por el torno, una por persona. También hay billetes BIT en máquinas y estancos.',f:[['Qué hacer','Acercar la tarjeta o el móvil al lector del torno'],['Cuántas','Una tarjeta distinta por cada adulto'],['Niños','El de 8 años va gratis (menores de 10 con un adulto que paga). El de 11 paga: billete BIT de 1,50 € o su propia tarjeta']]},
 birg:{l:'BIRG (billete de día de Lazio)',u:'https://www.trenitalia.com/it/regionale/lazio/integrazioni-tariffarielazio.html',why:'Comparado con billetes sueltos: casi no compensa. Por adulto y día en Roma, sueltos ≈ 13–14,50 € (tren 5 € ida y 5 € vuelta + 2 o 3 viajes de metro de 1,50 €). El BIRG cuesta 11,50 € si Santa Marinella está a 4 zonas o 14 € si está a 5 (zonas sin confirmar). Para los niños NO: en tren pagan la mitad y el de 8 no paga metro. Solo si la máquina marca 4 zonas, compradlo para los 2 adultos (ahorro ≈ 4 € al día).',f:[['Dónde','Máquina verde de Trenitalia en la estación de Santa Marinella, o estanco'],['Producto','Biglietti integrati › BIRG'],['Zonas','Origen Santa Marinella, destino Roma. Mirad cuántas zonas marca y el precio'],['Cuántos','2, uno por adulto. Los niños, billete de tren reducido'],['Validar','Antes de subir al primer tren, en la máquina del andén. Vale hasta las 24:00 de ese día'],['Incluye','Tren regional, metro, bus y tranvía de Roma. No vale para Fiumicino']]},
 colosseo:{l:'Parco archeologico del Colosseo (oficial)',u:'https://colosseo.it/biglietti/colosseo-foro-romano-palatino/',why:'Ya tenéis las entradas para el jueves 24 a las 12:00. Son nominativas: llevad el DNI de los 4. Guardad aquí el PDF o el QR.',f:[['Billete','Colosseo – Foro Romano – Palatino'],['Fecha','Jueves 24/12/2026'],['Hora de entrada','12:00 (comprado)'],['Entradas','2 adultos (intero) + 2 menores (gratuito, se reserva igual)'],['Nombres','Nombre y apellidos de los 4, como en el DNI'],['Email','El vuestro: allí llega el PDF con el código QR']]},
-torre:{l:'Opera della Primaziale Pisana (oficial)',u:'https://www.opapisa.it/',why:'Entradas de la Torre con hora fija. Los niños de 8 y 11 años pueden subir acompañados.',f:[['Billete','Torre Pendente (puede incluir la Catedral)'],['Fecha','Sábado 26/12/2026'],['Hora','11:45'],['Entradas','4 personas: 2 adultos y 2 niños'],['Email','Allí llega el billete con el código'],['Ojo','Llegad 15 min antes y dejad bolsos en la consigna']]},
 pantheon:{l:'Panteón (Ministerio de Cultura)',u:'https://cultura.gov.it/luogo/pantheon',why:'Se puede comprar en la taquilla o reservar online desde la página oficial.',f:[['Fecha','Jueves 24/12/2026'],['Hora','14:45'],['Entradas','2 adultos de pago + 2 menores de 18 gratis'],['Pago','Tarjeta']]},
-sistina:{l:'Sistina 52 (reserva)',u:'https://www.thefork.com/restaurant/sistina-52-r822736',why:'Ya está reservado a las 14:30. Cocina mediterránea, unos 25 € por persona según TheFork (el menú de Navidad puede costar más).',f:[['Restaurante','Sistina 52, Via Sistina 52, Roma'],['Fecha y hora','Viernes 25/12/2026, 14:30'],['Personas','4 (2 adultos y 2 niños de 11 y 8 años)']]},
+sistina:{l:'Sistina 52 (reserva)',u:'https://www.thefork.com/restaurant/sistina-52-r822736',why:'Reservado para el 25: llamad o entrad en TheFork para pasarlo al sábado 26 a las 14:30. Cocina mediterránea, unos 25 € por persona según TheFork (el menú de Navidad puede costar más).',f:[['Restaurante','Sistina 52, Via Sistina 52, Roma'],['Fecha y hora','Sábado 26/12/2026, 14:30 (cambiar desde el 25)'],['Personas','4 (2 adultos y 2 niños de 11 y 8 años)']]},
 fortunata:{l:'Osteria da Fortunata',why:'Reserva por teléfono: +39 06 6066 7391. Si reservasteis para el 24, llamad para pasarla al domingo 27.',f:[['Qué decir','Un tavolo per quattro, domenica 27 alle 13:30'],['Nombre','El vuestro'],['Niños','Due bambini di 11 e 8 anni']]},
 severa:{l:'Castello di Santa Severa',u:'https://www.castellodisantasevera.it/',why:'Entrada en taquilla; las atracciones de Navidad pueden tener entrada aparte.'},
 grimaldi:{l:'Grimaldi Lines (gestionar reserva)',u:'https://www.grimaldi-lines.com/es/',why:'Para consultar la reserva, imprimir la tarjeta de embarque o cambiar datos.',f:[['Código de reserva','El del email de confirmación'],['Apellido','El del titular de la reserva'],['Vehículo','Matrícula del coche, si embarca']]},
 alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dirección: Via Aurelia 507, Santa Marinella.'}
 };
 (function(){
-  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-27_5':'fortunata','2026-12-27_6':'pantheon','2026-12-25_6':'sistina','2026-12-26_3':'torre','2026-12-26_4':'torre','2026-12-26_5':'torre','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
+  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-27_5':'fortunata','2026-12-27_6':'pantheon','2026-12-26_6':'sistina','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
   window.TRIP.forEach(x=>x.it.forEach((it,j)=>{
     const id=x.d+'_'+j;
     if(map[id])it.b=map[id];
-    else if(it.k==='tren')it.b=['2026-12-24_1','2026-12-25_0','2026-12-27_0'].includes(id)?['trenitalia','birg']:'trenitalia';
+    else if(it.k==='tren')it.b=['2026-12-24_1','2026-12-26_0','2026-12-27_0'].includes(id)?['trenitalia','birg']:'trenitalia';
     else if(it.k==='metro'||it.k==='bus')it.b='metro';
   }));
 })();
@@ -216,12 +209,8 @@ window.FOOD={
 '2026-12-24_7':[
  {n:'Giolitti',d:'Via degli Uffici del Vicario 40, Roma',p:'€',t:'Heladería histórica',x:'A 10 min de Trevi, cerca del Panteón. Precio sin confirmar (cucurucho pequeño, unos pocos euros).'},
  {n:'Consejo para el helado',d:'gelateria artigianale Fontana di Trevi',p:'€',t:'Heladería',x:'En la misma plaza de Trevi es más caro. Buscad "gelato artigianale" con el helado tapado en cubetas metálicas, no en montañas de colores.'}],
-'2026-12-25_6':[
- {n:'Plan B si fallara la reserva',d:'Piazza di Spagna, Roma',p:'€',t:'Bares abiertos',x:'El 25 cierra casi todo: llevad algo comprado el 24 por si acaso. Sistina 52 ya está reservado a las 14:30.'}],
 '2026-12-26_6':[
- {n:'Pizzeria Il Montino',d:'Vicolo del Monte 1, Pisa',p:'€',t:'Pizza y cecina',x:'La cecina es una torta fina de garbanzos típica de Pisa. Muy barata y de toda la vida.'},
- {n:'L\'Ostellino',d:'Piazza Cavallotti 1, Pisa',p:'€',t:'Bocadillos',x:'Panini grandes a dos pasos de la Torre. Para llevar.'},
- {n:'Gelateria De\' Coltelli',d:'Lungarno Pacinotti 23, Pisa',p:'€',t:'Heladería',x:'Junto al río, de camino a la estación.'}],
+ {n:'Plan B si no hay mesa',d:'Piazza di Spagna, Roma',p:'€',t:'Pizza al corte y bares',x:'El 26 abren más sitios que el 25. Si no podéis cambiar la reserva, buscad pizza al corte por Via della Croce o Via del Babuino.'}],
 '2026-12-24_5':[
  {n:'Alle Carrette',d:'Via della Madonna dei Monti 95, Roma',p:'€',t:'Pizzería',x:'Pizza romana barata a 5 min del Foro. Buena para familias.'},
  {n:'Zia Rosetta',d:'Via Urbana 54, Roma',p:'€',t:'Bocadillos pequeños',x:'Mini panini variados: los niños pueden elegir varios distintos.'},
