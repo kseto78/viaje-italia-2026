@@ -108,10 +108,19 @@ function renderHoy(){
   const dx=isTrip?x:D[0];
   $('view').innerHTML=`<div class="top"><h1>Hoy</h1><small>Italia ${n.hm}</small></div>${hero}
   <div class="sec">${isTrip?'Plan de hoy':'Primer día'} · ${esc(dayLabel(dx))}, ${esc(dx.n)}</div>
+  ${optsHtml(dx)}
   ${rows(dx)}
   <p class="note">Toca un paso para ver la ruta, la ficha de la parada y los billetes.</p>`;
 }
 
+const optsHtml=x=>{
+  const tel=(t,tt)=>/^\+\d+$/.test(t)?`<a class="mini" href="tel:${t}">${ic('phone')}${esc(tt)}</a>`:'';
+  const map=q=>`<a class="mini" href="${esc(mapsUrl([q,'driving']))}" target="_blank" rel="noopener">${ic('map')}Cómo llegar</a>`;
+  let h='';
+  if(x.opts)h+=`<div class="sec">Elegid excursión</div>${x.opts.map(o=>`<div class="card opt"><div class="in"><h3>${esc(o.n)}</h3><div class="ft">${esc(o.tm)}</div><p>${esc(o.why)}</p><ul>${o.plan.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><p><b>Comer: ${esc(o.food.n)}</b> · ${esc(o.food.p)}</p><div class="acts">${tel(o.food.tel,o.food.tt)}${map(o.go)}</div></div></div>`).join('')}`;
+  if(x.dinner)h+=`<div class="sec">Cena para llevar en Santa Marinella</div>${x.dinner.map(o=>`<div class="card opt"><div class="in"><h3>${esc(o.n)}</h3><div class="ft">${esc(o.d)}</div><p>${esc(o.x)}</p><div class="acts">${tel(o.tel,o.tt)}${map(o.n+', '+o.d)}</div></div></div>`).join('')}`;
+  return h;
+};
 // ---------- Itinerario ----------
 function renderViaje(){
   const n=romeNow(),x=D[sel];
@@ -119,6 +128,7 @@ function renderViaje(){
   <div class="days" role="tablist" aria-label="Días">${D.map((y,i)=>`<button role="tab" id="d-${i}" aria-selected="${i===sel}" class="${y.d===n.date?'today':''}" data-day="${i}"><small>${y.w}</small><b>${+y.d.slice(8)}</b></button>`).join('')}</div>
   <h2 class="dtitle">${esc(x.n)}</h2><p class="goal">${esc(x.goal)}</p>
   <div class="chips">${x.fix.map(f=>`<span>${esc(f)}</span>`).join('')}</div>
+  ${optsHtml(x)}
   ${rows(x)}
   ${(x.more||[]).map(([t,l])=>`<details><summary>${esc(t)}</summary><ul>${l.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></details>`).join('')}
   <div class="sec">Avisos en el iPhone</div>
