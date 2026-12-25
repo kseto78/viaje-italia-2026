@@ -32,7 +32,7 @@ more:[['Si vais justos',['Recortad el Palatino y salid del Foro a las 15:30: Tre
 {t:'15:30',k:'pie',h:'Último paseo con luz',x:'Anochece sobre las 16:45'},
 {t:'16:15',k:'coche',h:'Vuelta a Santa Marinella',a:15,go:['Via Aurelia 507, 00058 Santa Marinella','driving'],nx:'20–50 min en coche'},
 {t:'19:30',k:'comida',h:'Recoger la cena para llevar',x:'La Stella (Via Aurelia 353) o Il Sole (Via Aurelia 593). Detalles abajo',a:15,go:['Pizzeria La Stella, Via Aurelia 353, Santa Marinella','driving']},
-{t:'20:00',k:'casa',h:'Cena en casa',x:'Mañana Roma: tren de las 10:51'}],
+{t:'20:00',k:'casa',h:'Cena en casa',x:'Mañana Roma: salida de casa a las 9:00 para el tren de las 9:39'}],
 opts:[
  {n:'1. Tarquinia',tm:'Unos 35 min en coche',why:'La recomendada. Pueblo medieval con torres, murallas y una ruta de 14 belenes por iglesias y museos (sin horarios publicados).',plan:['Aparcad junto a las murallas y entrad por la Barriera San Giusto.','Paseo por el centro: Piazza Matteotti, torres y belenes.','Mirador de Santa Maria in Castello, sobre el campo.'],go:'Tarquinia',food:{n:'L\'Alberata',tel:'+393282346293',tt:'328 234 6293',p:'Unos 116 € los cuatro (precio medio de TheFork)'}},
  {n:'2. Bracciano',tm:'Unos 50 min en coche',why:'Lago y castillo Orsini (por fuera: no sé si abre hoy). El único restaurante con menú de Navidad confirmado.',plan:['Aparcad en el centro y subid al castillo.','Bajad al lago a pasear por la orilla.'],go:'Castello Orsini-Odescalchi, Bracciano',food:{n:'La Collina',tel:'+393497563259',tt:'349 756 3259',p:'Menú de Navidad: 55 € adulto y 35 € niño, 180 € en total con agua y vino. Hay que reservar'}},
@@ -43,12 +43,14 @@ dinner:[
  {n:'Il Sole',d:'Via Aurelia 593, Santa Marinella',tel:'+390766530011',tt:'0766 530011',x:'Pizzería, cerca de casa. Hoy sin confirmar'}],
 more:[['Si nada abre',['Pedid algo para llevar en el restaurante donde comáis.','Supermercados: hoy casi todos cerrados.']],['Mañana',['Llamad a Sistina 52 para pasar la reserva al sábado 26 a las 14:30.']]]},
 
-{d:'2026-12-26',w:'Sáb',n:'Roma: Plaza de España y luces',goal:'Tridente por la mañana, comida en Sistina 52 (encima de la Plaza de España) y luces por la tarde. Santo Stefano es festivo: trenes con horario festivo y metro con horario de festivo, todo el día.',fix:['Tren 10:51','Sistina 52 14:30 (cambiar reserva)','Festivo'],it:[
-{t:'10:51',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 11:50. RV 4127, solo festivos. Santo Stefano es festivo: confirmad el tren en la app de Trenitalia antes de salir',tag:'Confirmar',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
-{t:'12:00',k:'metro',h:'Metro A Termini → Spagna',x:'Dirección Battistini, 3 paradas',a:10,go:['Spagna metro Roma','transit'],s:['termini','spagnam'],tk:1,nx:'10 min en metro y el pasillo de salida'},
-{t:'12:15',k:'visita',h:'Piazza di Spagna y Trinità dei Monti',go:['Piazza di Spagna, Roma','walking'],p:['steps'],nx:'12 min a pie, 900 m'},
-{t:'12:45',k:'pie',h:'Via del Babuino hasta Piazza del Popolo',go:['Piazza del Popolo, Roma','walking'],p:['babuino','popolo'],nx:'10 min de escaleras'},
-{t:'13:15',k:'visita',h:'Mirador del Pincio',x:'Con calma: hay tiempo hasta la comida',go:['Terrazza del Pincio, Roma','walking'],p:['pincio'],nx:'15 min a pie, 1 km por Viale della Trinità dei Monti'},
+{d:'2026-12-26',w:'Sáb',n:'Roma: Plaza de España y luces',goal:'Tridente por la mañana, comida en Sistina 52 (encima de la Plaza de España) y luces por la tarde. Santo Stefano es festivo: trenes con horario festivo y metro con horario de festivo, todo el día.',fix:['Salida casa 9:00','Tren 9:39','Sistina 52 14:30 (sin confirmar)'],it:[
+{t:'09:00',k:'casa',h:'Salir de casa hacia la estación',x:'Billetes en la app de Trenitalia o en la máquina de la estación',a:15,go:['Stazione Santa Marinella','walking'],s:['smstation'],nx:'Llegad al andén unos 10 min antes'},
+{t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, el de los festivos (el mismo que el domingo). Salid de casa a las 9:00 y miradlo en la app de Trenitalia antes; si no pasa, el siguiente festivo es el de las 10:51',tag:'Confirmar',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
+{t:'11:00',k:'metro',h:'Metro A Termini → Spagna',x:'Dirección Battistini, 3 paradas',a:10,go:['Spagna metro Roma','transit'],s:['termini','spagnam'],tk:1,nx:'10 min en metro y el pasillo de salida'},
+{t:'11:15',k:'visita',h:'Piazza di Spagna y Trinità dei Monti',go:['Piazza di Spagna, Roma','walking'],p:['steps'],nx:'12 min a pie, 900 m'},
+{t:'11:45',k:'pie',h:'Via del Babuino hasta Piazza del Popolo',go:['Piazza del Popolo, Roma','walking'],p:['babuino','popolo'],nx:'10 min de escaleras'},
+{t:'12:15',k:'visita',h:'Mirador del Pincio',go:['Terrazza del Pincio, Roma','walking'],p:['pincio'],nx:'Al lado mismo: los jardines de Villa Borghese'},
+{t:'12:45',k:'pie',h:'Jardines de Villa Borghese',x:'Paseo por el parque. Suele haber alquiler de bicis y de risciò (cochecitos a pedales para 4): hoy sin confirmar. Hay baños y quioscos',go:['Villa Borghese, Roma','walking'],nx:'15 min a pie, 1 km por Viale della Trinità dei Monti'},
 {t:'14:10',k:'pie',h:'Paseo por Villa Medici hasta Via Sistina',x:'Por arriba, sin bajar escaleras (también hay metro hoy, pero no hace falta): Pincio → Villa Medici → Trinità dei Monti → Via Sistina',a:10,go:['Via Sistina 52, Roma','walking'],nx:'Llegáis a las 14:25'},
 {t:'14:30',k:'fijo',h:'Comida en Sistina 52',x:'Pasad la reserva del 25 al sábado 26 a las 14:30. Via Sistina 52, a 2 min de lo alto de la escalinata de la Plaza de España',tag:'Cambiar reserva',a:45,go:['Sistina 52, Via Sistina 52, Roma','walking'],tk:1,nx:'2 min a pie hasta la escalinata'},
 {t:'16:30',k:'pie',h:'Escalinata, Via Condotti y Via del Corso con luces',x:'Bajad la escalinata y seguid por Condotti y el Corso hasta Piazza Colonna, 1 km',go:['Piazza Colonna, Roma','walking'],p:['steps','condotti','corso','colonna'],nx:'10 min a pie hasta el metro Barberini'},
@@ -199,11 +201,11 @@ grimaldi:{l:'Grimaldi Lines (gestionar reserva)',u:'https://www.grimaldi-lines.c
 alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dirección: Via Aurelia 507, Santa Marinella.'}
 };
 (function(){
-  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-27_5':'fortunata','2026-12-27_6':'pantheon','2026-12-26_6':'sistina','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
+  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-27_5':'fortunata','2026-12-27_6':'pantheon','2026-12-26_8':'sistina','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
   window.TRIP.forEach(x=>x.it.forEach((it,j)=>{
     const id=x.d+'_'+j;
     if(map[id])it.b=map[id];
-    else if(it.k==='tren')it.b=['2026-12-24_1','2026-12-26_0','2026-12-27_0'].includes(id)?['trenitalia','birg']:'trenitalia';
+    else if(it.k==='tren')it.b=['2026-12-24_1','2026-12-26_1','2026-12-27_0'].includes(id)?['trenitalia','birg']:'trenitalia';
     else if(it.k==='metro'||it.k==='bus')it.b='metro';
   }));
 })();
@@ -220,7 +222,7 @@ window.FOOD={
 '2026-12-24_7':[
  {n:'Giolitti',d:'Via degli Uffici del Vicario 40, Roma',p:'€',t:'Heladería histórica',x:'A 10 min de Trevi, cerca del Panteón. Precio sin confirmar (cucurucho pequeño, unos pocos euros).'},
  {n:'Consejo para el helado',d:'gelateria artigianale Fontana di Trevi',p:'€',t:'Heladería',x:'En la misma plaza de Trevi es más caro. Buscad "gelato artigianale" con el helado tapado en cubetas metálicas, no en montañas de colores.'}],
-'2026-12-26_6':[
+'2026-12-26_8':[
  {n:'Plan B si no hay mesa',d:'Piazza di Spagna, Roma',p:'€',t:'Pizza al corte y bares',x:'El 26 abren más sitios que el 25. Si no podéis cambiar la reserva, buscad pizza al corte por Via della Croce o Via del Babuino.'}],
 '2026-12-24_5':[
  {n:'Alle Carrette',d:'Via della Madonna dei Monti 95, Roma',p:'€',t:'Pizzería',x:'Pizza romana barata a 5 min del Foro. Buena para familias.'},
