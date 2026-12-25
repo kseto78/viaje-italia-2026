@@ -37,6 +37,6 @@ D.forEach(x=>{
 });
 h+=`<section class="day"><h2>Qué rellenar al comprar</h2>${Object.values(BUY).filter(b=>b.f).map(b=>`<h3>${esc(b.l)}</h3>${b.u?`<div class="small">${esc(b.u)}</div>`:''}<table class="f">${b.f.map(([a,v])=>`<tr><th>${esc(a)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`).join('')}
 <h3>Trenitalia (regionales)</h3><table class="f"><tr><th>Origen y destino</th><td>Santa Marinella ↔ Roma Termini</td></tr><tr><th>Fechas</th><td>24/12 (9:46 y 17:12), 25/12 (10:51 y 18:42), 27/12 (9:39 y 18:12)</td></tr><tr><th>Pasajeros</th><td>2 adultos + 2 niños (11 y 8 años)</td></tr><tr><th>Tarifa</th><td>Regionale, sin plaza asignada</td></tr></table></section>
-<section class="day"><h2>Teléfonos</h2><table class="f"><tr><th>Emergencias (UE)</th><td>112</td></tr>${['Seguro médico','Alojamiento','Grimaldi Lines','Sistina 52 (25/12)','Consulado de España en Roma','Otros'].map(n=>`<tr><th>${n}</th><td><div class="blank"></div></td></tr>`).join('')}</table>
+<section class="day"><h2>Teléfonos</h2><table class="f"><tr><th>Emergencias (UE)</th><td>112</td></tr>${['Seguro médico','Alojamiento','Grimaldi Lines','Consulado de España en Roma','Otros'].map(n=>`<tr><th>${n}</th><td><div class="blank"></div></td></tr>`).join('')}</table>
 <h2 style="margin-top:6mm">Frases en italiano</h2><div class="cols">${PHRASES.map(([g,l])=>`<h3>${esc(g)}</h3>${l.map(([es,it,pr])=>`<div class="ph"><b>${esc(it)}</b><span>${esc(es)}</span> <i>(${esc(pr)})</i></div>`).join('')}`).join('')}</div></section>`;
 fs.writeFileSync('/tmp/pdf/print.html',h);

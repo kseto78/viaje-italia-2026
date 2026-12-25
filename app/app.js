@@ -221,7 +221,7 @@ function renderUtil(){
   <ul class="list">${all.map(c=>`<li class="trow"><div class="h"><span class="ico" style="background:#30b050">${ic('phone')}</span><span class="rt"><b>${esc(c.n)}</b>${c.x?`<span>${esc(c.x)}</span>`:''}</span></div><div class="tix"><a class="call" href="${esc(telHref(c.t))}">${esc(c.t)}</a><button class="mini" data-copy="${esc(c.t)}">Copiar</button>${c.fixed?'':`<button class="mini" data-cdel="${esc(c._id)}">Borrar</button>`}</div></li>`).join('')}</ul>
   <div class="sec">Añadir contacto</div>
   ${db?`<form class="cf" id="cform"><label>Nombre<input id="cname" required maxlength="60" placeholder="Seguro médico"></label><label>Teléfono<input id="cphone" required maxlength="30" inputmode="tel" placeholder="+34 900 000 000"></label><label>Nota<input id="cnote" maxlength="120" placeholder="Número de póliza, horario…"></label><button class="btn p" type="submit">Guardar contacto</button></form>`:'<p class="note">Para añadir contactos abre la app desde Claude con tu cuenta.</p>'}
-  <p class="note">Ideas: seguro de viaje o médico, alojamiento, Grimaldi Lines, Sistina 52 y el consulado de España en Roma. Llevad la Tarjeta Sanitaria Europea.</p>`;
+  <p class="note">Ideas: seguro de viaje o médico, alojamiento, Grimaldi Lines y el consulado de España en Roma. Llevad la Tarjeta Sanitaria Europea.</p>`;
 }
 
 // ---------- Visor de billetes ----------
