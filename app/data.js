@@ -50,7 +50,7 @@ more:[['Si nada abre',['Pedid algo para llevar en el restaurante donde comáis.'
 {t:'11:15',k:'visita',h:'Piazza di Spagna y Trinità dei Monti',go:['Piazza di Spagna, Roma','walking'],p:['steps'],nx:'12 min a pie, 900 m'},
 {t:'11:45',k:'pie',h:'Via del Babuino hasta Piazza del Popolo',go:['Piazza del Popolo, Roma','walking'],p:['babuino','popolo'],nx:'10 min de escaleras'},
 {t:'12:15',k:'visita',h:'Mirador del Pincio',go:['Terrazza del Pincio, Roma','walking'],p:['pincio'],nx:'Bajad a Piazza del Popolo o quedaos arriba, según el restaurante'},
-{t:'13:00',k:'comida',h:'Comida cerca del Pincio o Piazza del Popolo',x:'Restaurante por decidir: os paso opciones. Llamad para reservar, que es festivo',tag:'Por decidir',a:15,go:['Piazza del Popolo, Roma','walking'],nx:'10 min a pie hasta Villa Borghese'},
+{t:'13:00',k:'comida',h:'Comida cerca del Pincio o Piazza del Popolo',x:'Por decidir entre Brillo, La Buca di Ripetta o Pastasciutta (abajo, con teléfono y mapa). Llamad para reservar, que es festivo',tag:'Por decidir',a:15,go:['Piazza del Popolo, Roma','walking'],nx:'10 min a pie hasta Villa Borghese'},
 {t:'14:30',k:'pie',h:'Jardines de Villa Borghese',x:'Paseo por el parque. Suele haber alquiler de bicis y de risciò (cochecitos a pedales para 4): hoy sin confirmar. Hay baños y quioscos',go:['Villa Borghese, Roma','walking'],nx:'15 min a pie hasta Trinità dei Monti'},
 {t:'15:45',k:'pie',h:'Villa Medici y Trinità dei Monti al atardecer',x:'Por Viale della Trinità dei Monti, con vistas sobre Roma. Anochece sobre las 16:45',go:['Trinità dei Monti, Roma','walking'],p:['steps'],nx:'Bajad la escalinata'},
 {t:'16:30',k:'pie',h:'Escalinata, Via Condotti y Via del Corso con luces',x:'Bajad la escalinata y seguid por Condotti y el Corso hasta Piazza Colonna, 1 km',go:['Piazza Colonna, Roma','walking'],p:['condotti','corso','colonna'],nx:'10 min a pie hasta el metro Barberini'},
@@ -222,7 +222,9 @@ window.FOOD={
  {n:'Giolitti',d:'Via degli Uffici del Vicario 40, Roma',p:'€',t:'Heladería histórica',x:'A 10 min de Trevi, cerca del Panteón. Precio sin confirmar (cucurucho pequeño, unos pocos euros).'},
  {n:'Consejo para el helado',d:'gelateria artigianale Fontana di Trevi',p:'€',t:'Heladería',x:'En la misma plaza de Trevi es más caro. Buscad "gelato artigianale" con el helado tapado en cubetas metálicas, no en montañas de colores.'}],
 '2026-12-26_6':[
- {n:'Si no encontráis mesa',d:'Via del Babuino, Roma',p:'€',t:'Pizza al corte y bares',x:'El 26 abren más sitios que el 25. Buscad pizza al corte por Via della Croce, Via del Babuino o Via di Ripetta.'}],
+ {n:'Brillo Restaurant',d:'Via della Fontanella 12, Roma',p:'€€',t:'Pasta y cocina romana · tel. 06 324 3334',x:'La recomendada. Unos 120 € los cuatro. Junto a Piazza del Popolo. Llamad para reservar a las 13:00 o 13:30: abierto el 26 sin confirmar.'},
+ {n:'La Buca di Ripetta',d:'Via di Ripetta 36, Roma',p:'€€',t:'Trattoria romana · tel. 06 321 9391',x:'Unos 140 € los cuatro. A 3 min de Piazza del Popolo. Abierto el 26 sin confirmar.'},
+ {n:'Pastasciutta',d:'Piazzale Flaminio 10, Roma',p:'€',t:'Pasta fresca para llevar o comer rápido · tel. 06 6933 6353',x:'Unos 8 € el plato. Justo al salir de la Porta del Popolo. Sin reserva. Abierto el 26 sin confirmar.'}],
 '2026-12-24_5':[
  {n:'Alle Carrette',d:'Via della Madonna dei Monti 95, Roma',p:'€',t:'Pizzería',x:'Pizza romana barata a 5 min del Foro. Buena para familias.'},
  {n:'Zia Rosetta',d:'Via Urbana 54, Roma',p:'€',t:'Bocadillos pequeños',x:'Mini panini variados: los niños pueden elegir varios distintos.'},
