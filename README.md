@@ -17,3 +17,7 @@ App web para el móvil con la agenda del viaje familiar día a día.
 - **Avisos**: abre `viaje-italia.ics` en el iPhone y pulsa «Añadir todo».
 
 Todas las horas son de Italia. Los horarios de tren vienen de un agregador no oficial: confirmadlos en Trenitalia la víspera.
+
+## Creador de viajes
+
+En `creador/` está la app que genera viajes como este desde un formulario. Ver `creador/README.md`.
