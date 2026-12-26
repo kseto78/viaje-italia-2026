@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creador de viajes</title>
+<meta name="claude:search" content="App para crear viajes a medida. Se rellena un formulario con destino, fechas, viajeros, alojamiento, gustos y reservas, y Claude prepara el itinerario hora a hora como un touroperador. Cada viaje tiene pantalla Hoy, itinerario por días, fotos propias, billetes, frases, maleta y avisos de calendario. Aspecto de app de iPhone con cabeceras de paisaje. Parecido a un planificador de viajes o una agenda de viaje.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main class="wrap" id="view"><div class="top"><h1>Mis viajes</h1></div><p class="goal">Cargando…</p></main>
+<nav class="tabs" aria-label="Secciones" hidden><div role="tablist" id="tabs"></div></nav>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Detalle"><div class="scrim" data-close="1"></div><div class="pane" id="pane"></div></div>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Archivo">
+  <div class="bar"><button id="vclose">Cerrar</button><span id="vname"></span><span><button id="vcover">Usar de portada</button><a id="vopen" href="#" target="_blank" rel="noopener">Abrir</a><button id="vdel">Borrar</button></span></div>
+  <div class="pic" id="vpic"></div>
+</div>
+<div id="toast" role="status"><span id="tmsg"></span><button id="tact" hidden></button></div>
+<script src="ia.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
