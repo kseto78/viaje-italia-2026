@@ -60,23 +60,22 @@ more:[['Si nada abre',['Pedid algo para llevar en el restaurante donde comáis.'
 {t:'18:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:10. RV 4138. Reserva: 20:12 → 21:08. Festivo: confirmadlo',tag:'Confirmar',a:20,s:['termini'],tk:1}],
 more:[['Si vais justos',['Saltad el Campidoglio y bajad directos desde Piazza Venezia a la Boca de la Verdad (15 min).']],['Si llueve',['Más tiempo dentro de San Pedro y del Panteón; la Boca de la Verdad está bajo techo.']]]},
 
-{d:'2026-12-27',w:'Dom',n:'Roma: Plaza de España, Pincio y luces',goal:'Tridente por la mañana, Panteón a las 16:30, comida de pasta cerca del Pincio y Piazza del Popolo, Villa Borghese y luces por la tarde. Domingo: trenes con horario festivo. Puede llover: plan B abajo.',fix:['Tren 9:39','Comida 13:00 (por decidir)','Panteón 16:30'],it:[
+{d:'2026-12-27',w:'Dom',n:'Roma: Popolo, Plaza de España y Campidoglio',goal:'Piazza del Popolo, Pincio, Trinità dei Monti y Plaza de España; comida rápida de pasta; Corso, Panteón (opcional, si hay entrada) y el Campidoglio al atardecer, con luces al final.',fix:['Tren 9:39','Pasta 13:00','Campidoglio al atardecer','Vuelta 18:42'],it:[
 {t:'09:00',k:'casa',h:'Salir de casa hacia la estación',x:'Billetes en la app de Trenitalia o en la máquina de la estación',a:15,go:['Stazione Santa Marinella','walking'],s:['smstation'],nx:'Llegad al andén unos 10 min antes'},
 {t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, solo festivos. Salid de casa a las 9:00',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
-{t:'11:00',k:'metro',h:'Metro A Termini → Spagna',x:'Dirección Battistini, 3 paradas',a:10,go:['Spagna metro Roma','transit'],s:['termini','spagnam'],tk:1,nx:'10 min en metro y el pasillo de salida'},
-{t:'11:15',k:'visita',h:'Piazza di Spagna y Trinità dei Monti',go:['Piazza di Spagna, Roma','walking'],p:['steps'],nx:'12 min a pie, 900 m'},
-{t:'11:45',k:'pie',h:'Via del Babuino hasta Piazza del Popolo',go:['Piazza del Popolo, Roma','walking'],p:['babuino','popolo'],nx:'10 min de escaleras'},
-{t:'12:15',k:'visita',h:'Mirador del Pincio',go:['Terrazza del Pincio, Roma','walking'],p:['pincio'],nx:'Bajad a Piazza del Popolo o quedaos arriba, según el restaurante'},
-{t:'13:00',k:'comida',h:'Comida cerca del Pincio o Piazza del Popolo',x:'Por decidir entre Brillo, La Buca di Ripetta o Pastasciutta (abajo, con teléfono y mapa). Llamad para reservar: es domingo',tag:'Por decidir',a:15,go:['Piazza del Popolo, Roma','walking'],nx:'10 min a pie hasta Villa Borghese'},
-{t:'14:30',k:'pie',h:'Jardines de Villa Borghese',x:'Paseo por el parque. Suele haber alquiler de bicis y de risciò (cochecitos a pedales para 4): hoy sin confirmar. Hay baños y quioscos',go:['Villa Borghese, Roma','walking'],nx:'15 min a pie hasta Trinità dei Monti'},
-{t:'15:45',k:'pie',h:'Villa Medici y Trinità dei Monti al atardecer',x:'Por Viale della Trinità dei Monti, con vistas sobre Roma. Anochece sobre las 16:45',go:['Trinità dei Monti, Roma','walking'],p:['steps'],nx:'Bajad la escalinata'},
-{t:'16:05',k:'pie',h:'Escalinata y Via Condotti hacia el Panteón',x:'Bajad la escalinata, Via Condotti y cruzad Via del Corso. 1,3 km',go:['Pantheon, Roma','walking'],p:['condotti'],nx:'20 min a pie'},
-{t:'16:30',k:'fijo',h:'Panteón',x:'Entrada con hora a las 16:30 (gratis menores de 18). Unos 30 min',tag:'Por comprar',a:20,go:['Pantheon, Roma','walking'],p:['pantheon'],tk:1,nx:'5 min a pie hasta Via del Corso'},
-{t:'17:00',k:'pie',h:'Via del Corso y Piazza Colonna con luces',go:['Piazza Colonna, Roma','walking'],p:['corso','colonna'],nx:'15 min a pie hasta el metro Barberini'},
+{t:'11:00',k:'metro',h:'Metro A Termini → Flaminio',x:'Dirección Battistini, 4 paradas. Salida Piazza del Popolo',go:['Flaminio metro Roma','transit'],s:['termini'],tk:1,nx:'10 min en metro y 2 min a pie: la Porta del Popolo está enfrente'},
+{t:'11:20',k:'visita',h:'Piazza del Popolo',x:'Las iglesias gemelas, el obelisco y Santa Maria del Popolo (Caravaggio dentro, si está abierta)',go:['Piazza del Popolo, Roma','walking'],p:['popolo'],nx:'10 min de escaleras hasta el Pincio'},
+{t:'11:45',k:'visita',h:'Mirador del Pincio',go:['Terrazza del Pincio, Roma','walking'],p:['pincio'],nx:'15 min a pie, 1 km por Viale della Trinità dei Monti (pasando Villa Medici)'},
+{t:'12:20',k:'pie',h:'Villa Medici y Trinità dei Monti',x:'Vistas sobre Roma desde lo alto de la escalinata',go:['Trinità dei Monti, Roma','walking'],p:['steps'],nx:'Bajad la escalinata'},
+{t:'12:35',k:'visita',h:'Plaza de España y Fontana della Barcaccia',go:['Piazza di Spagna, Roma','walking'],p:['steps'],nx:'3 min a pie hasta Via della Croce'},
+{t:'13:00',k:'comida',h:'Comida rápida: Pastificio Guerra',x:'Via della Croce 8. Pasta fresca, unos 5 € el plato, dos pastas al día, de pie o para llevar. Abre a las 13:00 el domingo; suele haber cola. Alternativas abajo',go:['Pastificio Guerra, Via della Croce 8, Roma','walking'],nx:'5 min a pie hasta Via Condotti'},
+{t:'13:45',k:'pie',h:'Via Condotti y Via del Corso',x:'Hasta Piazza Colonna y de ahí al Panteón, 1 km',go:['Piazza Colonna, Roma','walking'],p:['condotti','corso','colonna'],nx:'10 min a pie hasta el Panteón'},
+{t:'14:15',k:'visita',h:'Panteón (opcional)',x:'Domingo 9:00–19:00, taquilla hasta las 18:00. 7 € adulto, gratis menores de 18. Se venden entradas en taquilla y máquinas allí mismo. Sin entrada, vedlo por fuera y pasad antes al Campidoglio',tag:'Sin entrada',go:['Pantheon, Roma','walking'],p:['pantheon'],tk:1,nx:'10 min a pie hasta Piazza Venezia, 700 m'},
+{t:'15:30',k:'visita',h:'Piazza Venezia y Campidoglio',x:'Subid la Cordonata de Miguel Ángel y asomaos a la terraza de detrás del Palazzo Senatorio: el Foro al atardecer (anochece sobre las 16:45). Sin Panteón, llegad antes y con más calma',go:['Piazza del Campidoglio, Roma','walking'],p:['vittoriano','campidoglio'],nx:'5 min a pie hasta Via del Corso'},
+{t:'16:45',k:'pie',h:'Via del Corso con luces',x:'Desde Piazza Venezia hasta Piazza Colonna y Via del Tritone',go:['Via del Corso, Roma','walking'],p:['corso','colonna'],nx:'15 min a pie hasta el metro Barberini'},
 {t:'17:45',k:'metro',h:'Metro A Barberini → Termini',x:'Dirección Anagnina, 2 paradas',a:15,go:['Barberini metro Roma','walking'],s:['barberini'],tk:1,nx:'5 min en metro y 10 min hasta el andén'},
 {t:'18:42',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:51. Tren 12542. Reserva: 20:12 → 21:08. Horario de festivo: confirmadlo',tag:'Confirmar',a:20,s:['termini'],tk:1}],
-more:[['Si llueve',['Saltad el Pincio y Villa Borghese, alargad la comida y pasead por Via del Corso, que tiene soportales y tiendas abiertas.','Alternativa bajo techo: Galleria Alberto Sordi, en Piazza Colonna. El Panteón de las 16:30 sigue igual: es cubierto (salvo el óculo).']]]},
-
+more:[['Si tenéis entrada al Panteón a las 16:30',['Campidoglio a las 14:30 y Panteón después; luces del Corso a la salida.']],['Si llueve',['Pincio y Trinità rápidos; más tiempo en el Panteón (cubierto) y en la Galleria Alberto Sordi (Piazza Colonna). El Campidoglio, solo si escampa.']]]},
 {d:'2026-12-28',w:'Lun',n:'Costa y ferry',goal:'Día tranquilo con el coche cargado. En el puerto a las 19:15; límite de check-in 20:00.',fix:['Salida casa 10:00','Check-in 20:00','Ferry 22:00'],it:[
 {t:'09:30',k:'casa',h:'Maletas al coche y salida del alojamiento',x:'Límite 10:00',tag:'Fijo',a:30,nx:'5 min hasta el paseo marítimo'},
 {t:'09:45',k:'pie',h:'Paseo marítimo y Castello Odescalchi (exterior)',x:'Último capuchino',go:['Castello Odescalchi, Santa Marinella','walking'],p:['smarinella','odescalchi']},
@@ -203,7 +202,7 @@ grimaldi:{l:'Grimaldi Lines (gestionar reserva)',u:'https://www.grimaldi-lines.c
 alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dirección: Via Aurelia 507, Santa Marinella.'}
 };
 (function(){
-  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-26_7':'fortunata','2026-12-27_10':'pantheon','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
+  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-26_7':'fortunata','2026-12-27_9':'pantheon','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
   window.TRIP.forEach(x=>x.it.forEach((it,j)=>{
     const id=x.d+'_'+j;
     if(map[id])it.b=map[id];
@@ -224,10 +223,10 @@ window.FOOD={
 '2026-12-24_7':[
  {n:'Giolitti',d:'Via degli Uffici del Vicario 40, Roma',p:'€',t:'Heladería histórica',x:'A 10 min de Trevi, cerca del Panteón. Precio sin confirmar (cucurucho pequeño, unos pocos euros).'},
  {n:'Consejo para el helado',d:'gelateria artigianale Fontana di Trevi',p:'€',t:'Heladería',x:'En la misma plaza de Trevi es más caro. Buscad "gelato artigianale" con el helado tapado en cubetas metálicas, no en montañas de colores.'}],
-'2026-12-27_6':[
- {n:'Brillo Restaurant',d:'Via della Fontanella 12, Roma',p:'€€',t:'Pasta y cocina romana · tel. 06 324 3334',x:'La recomendada. Unos 120 € los cuatro. Junto a Piazza del Popolo. Llamad para reservar a las 13:00 o 13:30: abierto el 26 sin confirmar.'},
- {n:'La Buca di Ripetta',d:'Via di Ripetta 36, Roma',p:'€€',t:'Trattoria romana · tel. 06 321 9391',x:'Unos 140 € los cuatro. A 3 min de Piazza del Popolo. Abierto el 26 sin confirmar.'},
- {n:'Pastasciutta',d:'Piazzale Flaminio 10, Roma',p:'€',t:'Pasta fresca para llevar o comer rápido · tel. 06 6933 6353',x:'Unos 8 € el plato. Justo al salir de la Porta del Popolo. Sin reserva. Abierto el 26 sin confirmar.'}],
+'2026-12-27_7':[
+ {n:'Pastificio Guerra',d:'Via della Croce 8, Roma',p:'€',t:'Pasta fresca rápida · tel. 06 679 3102',x:'La elegida: unos 5 € el plato, de pie o para llevar. Abre el domingo a las 13:00; cola frecuente.'},
+ {n:'Pastasciutta',d:'Piazzale Flaminio 10, Roma',p:'€',t:'Pasta fresca para llevar · tel. 06 6933 6353',x:'Junto a Piazza del Popolo. Horario del domingo sin confirmar.'},
+ {n:'PizzaRè',d:'Via di Ripetta 14, Roma',p:'€',t:'Pizza napolitana',x:'Unos 10 € la pizza según una guía. Domingo sin confirmar.'}],
 '2026-12-24_5':[
  {n:'Alle Carrette',d:'Via della Madonna dei Monti 95, Roma',p:'€',t:'Pizzería',x:'Pizza romana barata a 5 min del Foro. Buena para familias.'},
  {n:'Zia Rosetta',d:'Via Urbana 54, Roma',p:'€',t:'Bocadillos pequeños',x:'Mini panini variados: los niños pueden elegir varios distintos.'},
