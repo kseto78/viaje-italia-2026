@@ -43,14 +43,14 @@ dinner:[
  {n:'Il Sole',d:'Via Aurelia 593, Santa Marinella',tel:'+390766530011',tt:'0766 530011',x:'Pizzería, cerca de casa. Hoy sin confirmar'}],
 more:[['Si nada abre',['Pedid algo para llevar en el restaurante donde comáis.','Supermercados: hoy casi todos cerrados.']],['Mañana',['Salida de casa a las 9:00 para el tren de las 9:39. Mañana toca San Pedro, Panteón y Boca de la Verdad: reservad hoy en Fortunata si podéis.']]]},
 
-{d:'2026-12-26',w:'Sáb',n:'San Pedro, Panteón y Boca de la Verdad',goal:'San Pedro, Sant’Angelo, Navona, Panteón, Campidoglio y la Boca de la Verdad (unos 5 km a pie). Santo Stefano (festivo): Ángelus del Papa a las 12:00 en la plaza. Previsión: soleado, con aviso amarillo por viento.',fix:['Tren 9:39','Ángelus 12:00','Fortunata 14:30','Vuelta 18:12'],it:[
+{d:'2026-12-26',w:'Sáb',n:'San Pedro, Panteón y Boca de la Verdad',goal:'San Pedro, Sant’Angelo, Navona, Panteón por fuera, Campidoglio y la Boca de la Verdad (unos 5 km a pie). Santo Stefano (festivo): Ángelus del Papa a las 12:00 en la plaza. Previsión: soleado, con aviso amarillo por viento.',fix:['Tren 9:39','Ángelus 12:00','Fortunata 14:30','Vuelta 18:12'],it:[
 {t:'09:00',k:'casa',h:'Salir de casa hacia la estación',x:'Billetes en la app de Trenitalia o en la máquina de la estación',a:15,go:['Stazione Santa Marinella','walking'],s:['smstation'],nx:'Llegad al andén unos 10 min antes'},
 {t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, solo festivos. Hoy es festivo: confirmadlo en la app de Trenitalia; si no pasa, el siguiente es el de las 10:51',tag:'Confirmar',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h 10 min en tren'},
 {t:'11:00',k:'metro',h:'Metro A Termini → Ottaviano',x:'Dirección Battistini, 6 paradas',go:['Ottaviano metro Roma','transit'],s:['termini','ottaviano'],tk:1,nx:'15 min en metro y 10 min a pie hasta la plaza'},
 {t:'11:30',k:'visita',h:'Plaza de San Pedro, belén y árbol',x:'A las 12:00 el Papa reza el Ángelus de San Esteban desde la ventana (si está en Roma). Horario de la Basílica el 26 sin confirmar. Los Museos Vaticanos están cerrados hoy. Plaza muy llena: vigilad a los niños y las mochilas. Basílica después, si la cola es corta',go:['Piazza San Pietro, Roma','walking'],p:['stpeter'],nx:'10 min a pie, 900 m'},
 {t:'12:30',k:'pie',h:'Via della Conciliazione y Castel Sant’Angelo (exterior)',go:['Castel Sant\'Angelo, Roma','walking'],p:['conciliazione','castel'],nx:'12 min a pie, 800 m'},
-{t:'13:00',k:'pie',h:'Puente de Sant’Angelo y Piazza Navona',x:'Mercadillo de Navidad. Tenéis hasta las 13:45 con calma',go:['Piazza Navona, Roma','walking'],p:['pontesa','navona'],nx:'8 min a pie, 500 m'},
-{t:'14:00',k:'visita',h:'Panteón',x:'Entrada con hora a las 14:00 (gratis menores de 18). Unos 25 min: Fortunata está en la misma plaza a las 14:30',tag:'Por comprar',go:['Pantheon, Roma','walking'],p:['pantheon'],tk:1,nx:'En la misma plaza: Fortunata está en Piazza della Rotonda 6'},
+{t:'13:00',k:'pie',h:'Puente de Sant’Angelo y Piazza Navona',x:'Mercadillo de Navidad. Tenéis hasta las 14:10 con calma',go:['Piazza Navona, Roma','walking'],p:['pontesa','navona'],nx:'8 min a pie, 500 m'},
+{t:'14:20',k:'visita',h:'Panteón por fuera',x:'Hoy solo la fachada y la plaza: la visita por dentro pasa a mañana a las 16:30',go:['Pantheon, Roma','walking'],p:['pantheon'],nx:'En la misma plaza'},
 {t:'14:30',k:'comida',h:'Comida: Osteria da Fortunata (Panteón)',x:'Piazza della Rotonda 6. Tel. +39 06 6066 7391. Mesa reservada a las 14:30',tag:'Reservado',go:['Osteria da Fortunata, Piazza della Rotonda 6, Roma','walking'],tk:1,nx:'10 min a pie hasta Piazza Venezia, 700 m'},
 {t:'15:50',k:'visita',h:'Piazza Venezia y Vittoriano',x:'Exterior, de paso: hoy va rápido',go:['Altare della Patria, Roma','walking'],p:['vittoriano'],nx:'5 min a pie, escalinata'},
 {t:'16:05',k:'visita',h:'Campidoglio y mirador sobre el Foro',x:'Vistazo rápido al mirador y bajad',go:['Piazza del Campidoglio, Roma','walking'],p:['campidoglio'],nx:'10 min a pie, 800 m'},
@@ -60,7 +60,7 @@ more:[['Si nada abre',['Pedid algo para llevar en el restaurante donde comáis.'
 {t:'18:12',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:10. RV 4138. Reserva: 20:12 → 21:08. Festivo: confirmadlo',tag:'Confirmar',a:20,s:['termini'],tk:1}],
 more:[['Si vais justos',['Saltad el Campidoglio y bajad directos desde Piazza Venezia a la Boca de la Verdad (15 min).']],['Si llueve',['Más tiempo dentro de San Pedro y del Panteón; la Boca de la Verdad está bajo techo.']]]},
 
-{d:'2026-12-27',w:'Dom',n:'Roma: Plaza de España, Pincio y luces',goal:'Tridente por la mañana, comida de pasta cerca del Pincio y Piazza del Popolo, Villa Borghese y luces por la tarde. Domingo: trenes con horario festivo. Puede llover: plan B abajo.',fix:['Salida casa 9:00','Tren 9:39','Comida 13:00 (por decidir)'],it:[
+{d:'2026-12-27',w:'Dom',n:'Roma: Plaza de España, Pincio y luces',goal:'Tridente por la mañana, Panteón a las 16:30, comida de pasta cerca del Pincio y Piazza del Popolo, Villa Borghese y luces por la tarde. Domingo: trenes con horario festivo. Puede llover: plan B abajo.',fix:['Tren 9:39','Comida 13:00 (por decidir)','Panteón 16:30'],it:[
 {t:'09:00',k:'casa',h:'Salir de casa hacia la estación',x:'Billetes en la app de Trenitalia o en la máquina de la estación',a:15,go:['Stazione Santa Marinella','walking'],s:['smstation'],nx:'Llegad al andén unos 10 min antes'},
 {t:'09:39',k:'tren',h:'Tren Santa Marinella → Roma Termini',x:'Llega 10:50. Tren 12525, solo festivos. Salid de casa a las 9:00',a:30,go:['Stazione Santa Marinella','walking'],s:['smstation'],tk:1,nx:'1 h en tren'},
 {t:'11:00',k:'metro',h:'Metro A Termini → Spagna',x:'Dirección Battistini, 3 paradas',a:10,go:['Spagna metro Roma','transit'],s:['termini','spagnam'],tk:1,nx:'10 min en metro y el pasillo de salida'},
@@ -70,10 +70,12 @@ more:[['Si vais justos',['Saltad el Campidoglio y bajad directos desde Piazza Ve
 {t:'13:00',k:'comida',h:'Comida cerca del Pincio o Piazza del Popolo',x:'Por decidir entre Brillo, La Buca di Ripetta o Pastasciutta (abajo, con teléfono y mapa). Llamad para reservar: es domingo',tag:'Por decidir',a:15,go:['Piazza del Popolo, Roma','walking'],nx:'10 min a pie hasta Villa Borghese'},
 {t:'14:30',k:'pie',h:'Jardines de Villa Borghese',x:'Paseo por el parque. Suele haber alquiler de bicis y de risciò (cochecitos a pedales para 4): hoy sin confirmar. Hay baños y quioscos',go:['Villa Borghese, Roma','walking'],nx:'15 min a pie hasta Trinità dei Monti'},
 {t:'15:45',k:'pie',h:'Villa Medici y Trinità dei Monti al atardecer',x:'Por Viale della Trinità dei Monti, con vistas sobre Roma. Anochece sobre las 16:45',go:['Trinità dei Monti, Roma','walking'],p:['steps'],nx:'Bajad la escalinata'},
-{t:'16:30',k:'pie',h:'Escalinata, Via Condotti y Via del Corso con luces',x:'Bajad la escalinata y seguid por Condotti y el Corso hasta Piazza Colonna, 1 km',go:['Piazza Colonna, Roma','walking'],p:['condotti','corso','colonna'],nx:'10 min a pie hasta el metro Barberini'},
+{t:'16:05',k:'pie',h:'Escalinata y Via Condotti hacia el Panteón',x:'Bajad la escalinata, Via Condotti y cruzad Via del Corso. 1,3 km',go:['Pantheon, Roma','walking'],p:['condotti'],nx:'20 min a pie'},
+{t:'16:30',k:'fijo',h:'Panteón',x:'Entrada con hora a las 16:30 (gratis menores de 18). Unos 30 min',tag:'Por comprar',a:20,go:['Pantheon, Roma','walking'],p:['pantheon'],tk:1,nx:'5 min a pie hasta Via del Corso'},
+{t:'17:00',k:'pie',h:'Via del Corso y Piazza Colonna con luces',go:['Piazza Colonna, Roma','walking'],p:['corso','colonna'],nx:'15 min a pie hasta el metro Barberini'},
 {t:'17:45',k:'metro',h:'Metro A Barberini → Termini',x:'Dirección Anagnina, 2 paradas',a:15,go:['Barberini metro Roma','walking'],s:['barberini'],tk:1,nx:'5 min en metro y 10 min hasta el andén'},
 {t:'18:42',k:'tren',h:'Tren Termini → Santa Marinella',x:'Llega 19:51. Tren 12542. Reserva: 20:12 → 21:08. Horario de festivo: confirmadlo',tag:'Confirmar',a:20,s:['termini'],tk:1}],
-more:[['Si llueve',['Saltad el Pincio y Villa Borghese, alargad la comida y pasead por Via del Corso, que tiene soportales y tiendas abiertas.','Alternativa bajo techo: Galleria Alberto Sordi, en Piazza Colonna.']]]},
+more:[['Si llueve',['Saltad el Pincio y Villa Borghese, alargad la comida y pasead por Via del Corso, que tiene soportales y tiendas abiertas.','Alternativa bajo techo: Galleria Alberto Sordi, en Piazza Colonna. El Panteón de las 16:30 sigue igual: es cubierto (salvo el óculo).']]]},
 
 {d:'2026-12-28',w:'Lun',n:'Costa y ferry',goal:'Día tranquilo con el coche cargado. En el puerto a las 19:15; límite de check-in 20:00.',fix:['Salida casa 10:00','Check-in 20:00','Ferry 22:00'],it:[
 {t:'09:30',k:'casa',h:'Maletas al coche y salida del alojamiento',x:'Límite 10:00',tag:'Fijo',a:30,nx:'5 min hasta el paseo marítimo'},
@@ -201,7 +203,7 @@ grimaldi:{l:'Grimaldi Lines (gestionar reserva)',u:'https://www.grimaldi-lines.c
 alojamiento:{l:'Alojamiento',why:'Tened a mano el email de la reserva con la dirección: Via Aurelia 507, Santa Marinella.'}
 };
 (function(){
-  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-26_7':'fortunata','2026-12-26_6':'pantheon','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
+  const map={'2026-12-23_1':'grimaldi','2026-12-23_3':'alojamiento','2026-12-24_4':'colosseo','2026-12-24_6':'colosseo','2026-12-26_7':'fortunata','2026-12-27_10':'pantheon','2026-12-28_3':'severa','2026-12-28_9':'grimaldi','2026-12-28_10':'grimaldi'};
   window.TRIP.forEach(x=>x.it.forEach((it,j)=>{
     const id=x.d+'_'+j;
     if(map[id])it.b=map[id];
